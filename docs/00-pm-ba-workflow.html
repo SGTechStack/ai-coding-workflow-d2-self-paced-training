@@ -930,7 +930,7 @@
   <div class="sidenav-label">On this page</div>
   <a href="#pm-workflow-overview" class="sidenav-link">PO Workflow Overview</a>
   <a href="#writing-user-stories" class="sidenav-link">Phase 1 — Eliciting User Stories</a>
-  <a href="#dependency-orchestrator" class="sidenav-link">Phase 2 — Generating &amp; Reading the PM Report</a>
+  <a href="#project-horizon" class="sidenav-link">Phase 2 — Generating &amp; Reading the PM Report</a>
   <a href="#stories-to-issues" class="sidenav-link">Phase 3 — Creating GitHub Issues with <code>/stories-to-issues</code></a>
   <a href="#developer-phase" class="sidenav-link">Phase 4 — Developer Implementation</a>
   <a href="#reconcile-stories" class="sidenav-link">Phase 5 — Reconciling Completed Stories with <code>/reconcile-stories</code></a>
@@ -948,7 +948,7 @@
       <div class="objectives-label">By the end of this lesson you will know:</div>
       <ul>
         <li>What makes a fine-grained, testable user story and how to elicit one</li>
-        <li>How to run <code>/dependency-orchestrator</code> with the Tech Lead to produce a PM delivery report</li>
+        <li>How to run <code>/project-horizon</code> with the Tech Lead to produce a PM delivery report</li>
         <li>How to read the PM report: team size, timeline, critical path, and risk</li>
         <li>How to use <code>/stories-to-issues</code> to create structured GitHub issues before Wave 1 starts</li>
         <li>How to use <code>/reconcile-stories</code> to sync closed GitHub issues back into the delivery plan</li>
@@ -962,7 +962,7 @@
     <p>This lesson is written for <strong>Product Owners (POs)</strong> who collaborate with a Tech Lead to plan and track delivery. Your role is to provide business requirements, review the generated delivery plans, and validate the final system, while the Tech Lead operates the underlying agentic tools.</p>
     <ul style="margin-top: 8px; display: flex; flex-direction: column; gap: 4px;">
       <li><span class="chip chip-pm">PO</span> Provides inputs and reviews outputs during story elicitation (Phase 1), delivery planning (Phase 2), and progress reconciliation (Phase 5). Leads end-to-end acceptance testing (Phase 6).</li>
-      <li><span class="chip chip-tl">Tech Lead</span> Operates all the agentic tooling to generate the plans and issues: <code>/dependency-orchestrator</code> (Phase 2), <code>/stories-to-issues</code> (Phase 3), and <code>/reconcile-stories</code> (Phase 5).</li>
+      <li><span class="chip chip-tl">Tech Lead</span> Operates all the agentic tooling to generate the plans and issues: <code>/project-horizon</code> (Phase 2), <code>/stories-to-issues</code> (Phase 3), and <code>/reconcile-stories</code> (Phase 5).</li>
       <li><span class="chip chip-dev">Developer</span> Owns the actual coding and implementation (Phase 4), which is covered separately in <a href="01-eitri-skills.html">Lesson 1</a>.</li>
     </ul>
   </div>
@@ -991,7 +991,7 @@
     <div class="pm-flow-step">
       <div class="pm-flow-num">2</div>
       <div class="pm-flow-content">
-        <div class="pm-flow-title">Run <code>/dependency-orchestrator</code> — Generate the PM Report</div>
+        <div class="pm-flow-title">Run <code>/project-horizon</code> — Generate the PM Report</div>
         <div class="pm-flow-desc">The Tech Lead runs the skill. The PO prepares the structured YAML stories file (project type, constraints, groups, priorities, releases) and confirms the summary the skill reads back. The skill builds the delivery plan and produces the PM report.</div>
         <div class="pm-flow-badges"><span class="chip chip-pm">PO</span><span class="chip chip-tl">Tech Lead</span></div>
       </div>
@@ -1147,7 +1147,7 @@
           <li>
             <details>
               <summary>Why can't you put infrastructure tasks ("set up CI/CD", "create the database") as user stories in the input list?</summary>
-              <div class="fot-answer">Infrastructure tasks are automatically handled by the dependency orchestrator using foundation templates. The skill derives them from the platform you declare and attaches them as infrastructure stories internally. If you add them as feature stories too, you create duplicates in the delivery plan and distort the schedule. Your input list should contain only user-visible capabilities.</div>
+              <div class="fot-answer">Infrastructure tasks are automatically handled by the orchestrator using foundation templates. The skill derives them from the platform you declare and attaches them as infrastructure stories internally. If you add them as feature stories too, you create duplicates in the delivery plan and distort the schedule. Your input list should contain only user-visible capabilities.</div>
             </details>
           </li>
           <li>
@@ -1165,14 +1165,14 @@
   <!-- PHASE 2: DEPENDENCY ORCHESTRATOR        -->
   <!-- ═══════════════════════════════════════ -->
 
-  <h2 id="dependency-orchestrator">Phase 2 — Generating and Reading the PM Delivery Report</h2>
+  <h2 id="project-horizon">Phase 2 — Generating and Reading the PM Delivery Report</h2>
 
   <div class="step-card">
     <div class="step-header">
       <div class="step-num">2</div>
       <div>
         <div class="step-title">Generating and reading the PM delivery report to plan team capacity and align with stakeholders</div>
-        <div class="step-subtitle">The Tech Lead runs /dependency-orchestrator while the PO provides the answers. The skill maps story dependencies and produces the PM delivery report (timelines, critical path, and risk) before any code is written.</div>
+        <div class="step-subtitle">The Tech Lead runs /project-horizon while the PO provides the answers. The skill maps story dependencies and produces the PM delivery report (timelines, critical path, and risk) before any code is written.</div>
       </div>
     </div>
     <div class="step-body">
@@ -1195,7 +1195,7 @@
       <div class="callout teal">
         <div class="callout-title">Who does what in this phase</div>
         <ul>
-          <li><strong>Tech Lead:</strong> opens a terminal in the project directory, types <code>/dependency-orchestrator</code>, and selects <strong>PM</strong> when asked for role.</li>
+          <li><strong>Tech Lead:</strong> opens a terminal in the project directory, types <code>/project-horizon</code>, and selects <strong>PM</strong> when asked for role.</li>
           <li><strong>PO:</strong> sits alongside (or shares screen) and provides all the answers to the interview questions the skill asks. No command-line knowledge is required.</li>
         </ul>
       </div>
@@ -1213,7 +1213,7 @@
       <p>Most of the planning inputs live in the YAML stories file, so the interview itself is short. The skill asks one question at a time:</p>
 
       <div class="output-block">
-        <div class="output-block-label">/dependency-orchestrator — Interview Questions</div>
+        <div class="output-block-label">/project-horizon — Interview Questions</div>
         <div class="output-block-body">
           <div class="output-row">
             <span class="label">1. Stories file path</span>
@@ -1238,7 +1238,7 @@
 
       <div class="screenshot-block">
         <div class="screenshot-label">The skill asking the PO interview questions</div>
-        <img src="images/pm-prompt-questions.png" alt="Screenshot of the /dependency-orchestrator skill interviewing the PO, showing questions about project name, platforms, user stories, and business value groups in the terminal" loading="lazy">
+        <img src="images/pm-prompt-questions.png" alt="Screenshot of the /project-horizon skill interviewing the PO, showing questions about project name, platforms, user stories, and business value groups in the terminal" loading="lazy">
         <div class="screenshot-caption">Captured on an earlier version that asked more interview questions. The current skill reads those answers from the YAML stories file. Stories must still be provided as a file path, not pasted inline, to keep the skill's context lean.</div>
       </div>
 
@@ -1253,7 +1253,7 @@
 
       <div class="callout">
         <div class="callout-title">Adding stories later (add-on mode)</div>
-        <p>If stakeholders add new requirements after the initial plan is produced, re-run <code>/dependency-orchestrator</code>. The skill detects the existing plan and defaults to adding the new stories to it, either in the current release or as a new sequential release, then re-generates the report with the combined picture. Results are cached, so only the new or edited stories are re-processed. You should never need to rebuild from scratch just because scope changed; <strong>start fresh</strong> throws the existing plan away.</p>
+        <p>If stakeholders add new requirements after the initial plan is produced, re-run <code>/project-horizon</code>. The skill detects the existing plan and defaults to adding the new stories to it, either in the current release or as a new sequential release, then re-generates the report with the combined picture. Results are cached, so only the new or edited stories are re-processed. You should never need to rebuild from scratch just because scope changed; <strong>start fresh</strong> throws the existing plan away.</p>
       </div>
 
       <div class="fot-block">
@@ -1409,7 +1409,7 @@
 
   <div class="callout teal">
     <div class="callout-title">Before Phase 3: <span class="chip chip-tl">Tech Lead</span> generates the developer delivery plan</div>
-    <p>The PM report from Phase 2 showed delivery durations across all possible team sizes so the PO could negotiate resourcing with management. Once a specific team size is agreed, the Tech Lead re-runs <code>/dependency-orchestrator</code> in <strong>Developer</strong> role. Because the full dependency analysis was already completed in Phase 2, the skill skips all planning questions and asks only for the agreed team size. It then generates the following outputs, all locked to that number:</p>
+    <p>The PM report from Phase 2 showed delivery durations across all possible team sizes so the PO could negotiate resourcing with management. Once a specific team size is agreed, the Tech Lead re-runs <code>/project-horizon</code> in <strong>Developer</strong> role. Because the full dependency analysis was already completed in Phase 2, the skill skips all planning questions and asks only for the agreed team size. It then generates the following outputs, all locked to that number:</p>
     <ul>
       <li>A Gantt chart and developer allocation chart sized to the agreed team</li>
       <li>Story cards in wave order, each showing the full implementation task chain</li>
@@ -1447,7 +1447,7 @@
 
       <div class="role-row"><span class="chip chip-tl">Tech Lead</span> runs the skill after generating the developer delivery plan, and before Wave 1 starts</div>
 
-      <p>The <code>/stories-to-issues</code> skill reads the dependency orchestrator output and creates one GitHub issue per user story in Gantt order. The earliest-starting story becomes issue #1, so the GitHub issue list naturally reflects the implementation sequence. Developers work directly from these issues throughout Phase 4.</p>
+      <p>The <code>/stories-to-issues</code> skill reads the <code>/project-horizon</code> output and creates one GitHub issue per user story in Gantt order. The earliest-starting story becomes issue #1, so the GitHub issue list naturally reflects the implementation sequence. Developers work directly from these issues throughout Phase 4.</p>
 
       <h3>What each GitHub issue contains</h3>
 
@@ -1498,7 +1498,7 @@
         <pre><code>/stories-to-issues</code></pre>
       </div>
 
-      <p>The skill asks for: the path to <code>processor-output.json</code> (the single output file from the dependency orchestrator), the target GitHub repo, the team size to use for scheduling data, any labels to add to all issues, and whether to do a dry run first. Always confirm the dry run output before creating real issues. Once created, issues cannot be automatically deleted.</p>
+      <p>The skill asks for: the path to <code>processor-output.json</code> (the single output file from <code>/project-horizon</code>), the target GitHub repo, the team size to use for scheduling data, any labels to add to all issues, and whether to do a dry run first. Always confirm the dry run output before creating real issues. Once created, issues cannot be automatically deleted.</p>
 
       <div class="callout">
         <div class="callout-title">Two traps worth knowing about</div>
@@ -1523,7 +1523,7 @@
           <li>
             <details>
               <summary>A developer asks "do I have to follow the dev tasks listed in the issue exactly?" How would you answer?</summary>
-              <div class="fot-answer">The dev tasks are the implementation steps derived from the delivery plan. They represent the minimum chain of work required to deliver the story. Developers can use their professional judgement on how to implement each task, but they cannot skip tasks without disrupting the plan's assumptions. If they discover a task is unnecessary or should be split, the right action is to flag it via a comment on the GitHub issue and notify the Tech Lead. The Tech Lead can then rerun <code>/dependency-orchestrator</code> in add-on mode to update the plan.</div>
+              <div class="fot-answer">The dev tasks are the implementation steps derived from the delivery plan. They represent the minimum chain of work required to deliver the story. Developers can use their professional judgement on how to implement each task, but they cannot skip tasks without disrupting the plan's assumptions. If they discover a task is unnecessary or should be split, the right action is to flag it via a comment on the GitHub issue and notify the Tech Lead. The Tech Lead can then rerun <code>/project-horizon</code> in add-on mode to update the plan.</div>
             </details>
           </li>
         </ul>
@@ -1569,13 +1569,13 @@
           <li>
             <details>
               <summary>A developer says "Story X is blocked because Story Y isn't done." What does this tell you about the delivery plan?</summary>
-              <div class="fot-answer">It tells you either: (a) the dependency between Y and X was correctly captured in the plan and Y is behind schedule, which is a scheduling problem, or (b) the dependency was missing from the plan entirely, which means the original plan was incorrect. In case (a), the critical path analysis tells you whether delaying Y delays the whole project. In case (b), re-run /dependency-orchestrator in add-on mode to incorporate the discovered dependency and regenerate the plan.</div>
+              <div class="fot-answer">It tells you either: (a) the dependency between Y and X was correctly captured in the plan and Y is behind schedule, which is a scheduling problem, or (b) the dependency was missing from the plan entirely, which means the original plan was incorrect. In case (a), the critical path analysis tells you whether delaying Y delays the whole project. In case (b), re-run /project-horizon in add-on mode to incorporate the discovered dependency and regenerate the plan.</div>
             </details>
           </li>
           <li>
             <details>
               <summary>A stakeholder asks to add a new story mid-way through Wave 2. What should you do?</summary>
-              <div class="fot-answer">Accept the requirement but defer it. Add it to the backlog, complete Wave 2, then re-run /dependency-orchestrator in add-on mode. The skill will merge the new story into the existing plan, identify where it fits in the delivery sequence, and update the PM report. Injecting mid-wave changes risks disrupting in-progress work and breaking developer focus. The cost of the disruption always exceeds the perceived urgency.</div>
+              <div class="fot-answer">Accept the requirement but defer it. Add it to the backlog, complete Wave 2, then re-run /project-horizon in add-on mode. The skill will merge the new story into the existing plan, identify where it fits in the delivery sequence, and update the PM report. Injecting mid-wave changes risks disrupting in-progress work and breaking developer focus. The cost of the disruption always exceeds the perceived urgency.</div>
             </details>
           </li>
         </ul>
@@ -1606,7 +1606,7 @@
       <div class="callout">
         <div class="callout-title">Don't trust the re-forecast numbers yet</div>
         <p>Two bugs are open in <code>/reconcile-stories</code>. Use it to see <em>which</em> stories are done, not <em>how long</em> is left.</p>
-        <p style="margin-top:8px;"><strong>1. Nothing feeds back into the plan.</strong> The skill only writes new, versioned <code>-reconciled-vN-*</code> files. <code>/dependency-orchestrator</code> never reads them, so the next planning run still uses the original estimates as if nothing had shipped.</p>
+        <p style="margin-top:8px;"><strong>1. Nothing feeds back into the plan.</strong> The skill only writes new, versioned <code>-reconciled-vN-*</code> files. <code>/project-horizon</code> never reads them, so the next planning run still uses the original estimates as if nothing had shipped.</p>
         <p style="margin-top:8px;"><strong>2. Finished work isn't counted as finished.</strong> A closed story should drop to zero days, but a rounding floor bumps each finished task back to a quarter-day. Completed work still takes developer time, still delays what follows it, and still shows on the critical path. On a 40-day, 10-story project it claims 8.5 days left when 4 remain, and 5 days left when you are actually done.</p>
       </div>
 
@@ -1641,7 +1641,7 @@
         <pre><code>/reconcile-stories</code></pre>
       </div>
 
-      <p>The skill asks for: the location of the dependency orchestrator's output files, the GitHub repo, team size, labels to filter issues by (use <code>auto-generated</code> to match only issues created by <code>/stories-to-issues</code>), the project start date, and where to write the reconciled reports. Always confirm the dry-run output first. It shows how many stories mapped to issues and how many are closed.</p>
+      <p>The skill asks for: the location of the <code>/project-horizon</code> output files, the GitHub repo, team size, labels to filter issues by (use <code>auto-generated</code> to match only issues created by <code>/stories-to-issues</code>), the project start date, and where to write the reconciled reports. Always confirm the dry-run output first. It shows how many stories mapped to issues and how many are closed.</p>
 
       <div class="callout blue">
         <div class="callout-title">When to run it</div>

@@ -980,7 +980,7 @@
 
   <button class="sidenav-toggle" data-target="snav-planning" data-href="#planning-sequencing">Continuous Tracks (S2 · S3) <span class="snav-chevron">▾</span></button>
   <div class="snav-group" id="snav-planning">
-    <a href="#dependency-orchestrator" class="sidenav-link sidenav-sub"><code>/dependency-orchestrator</code></a>
+    <a href="#project-horizon" class="sidenav-link sidenav-sub"><code>/project-horizon</code></a>
     <a href="#arch-tests" class="sidenav-link sidenav-sub"><code>/arch-tests-plan</code></a>
   </div>
 
@@ -1018,7 +1018,7 @@
       <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange); margin-bottom: 10px;">By the end of this lesson you will know:</div>
       <ul style="padding-left: 16px; display: flex; flex-direction: column; gap: 6px; margin: 0;">
         <li style="font-size: 0.875rem; color: var(--text-muted);">How the workflow is organised: one-time setup (S1), two continuous tracks (S2, S3), and the developer's five steps with two HITL checkpoints</li>
-        <li style="font-size: 0.875rem; color: var(--text-muted);">How the S2 planning loop (<code>/dependency-orchestrator</code>) and S3 architecture guardrails (<code>/arch-tests-plan</code>, <code>/arch-tests-gen</code>) keep running for the life of the project</li>
+        <li style="font-size: 0.875rem; color: var(--text-muted);">How the S2 planning loop (<code>/project-horizon</code>) and S3 architecture guardrails (<code>/arch-tests-plan</code>, <code>/arch-tests-gen</code>) keep running for the life of the project</li>
         <li style="font-size: 0.875rem; color: var(--text-muted);">How to check a TRD against AppStandards and IM8/ARC with <code>/spec-standards-check</code> and <code>/spec-compliance</code>, and vet tickets with <code>/issue-verification</code></li>
         <li style="font-size: 0.875rem; color: var(--text-muted);">How <code>/do-work</code> builds each issue in a self-correcting loop, then validates it with every <code>/code-reviewer</code> check before committing</li>
         <li style="font-size: 0.875rem; color: var(--text-muted);">How <code>/e2e</code> proves each story with browser evidence before its last MR can merge</li>
@@ -1080,7 +1080,7 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
             <thead><tr><th style="width:150px">How often</th><th>What you run</th><th style="width:150px">Who</th></tr></thead>
             <tbody>
               <tr><td data-label="How often"><strong>Once per project</strong></td><td data-label="What you run"><strong>S1</strong> <code>/setup-matt-pocock-skills</code></td><td data-label="Who">Architect / Tech Lead</td></tr>
-              <tr><td data-label="How often"><strong>Continuously</strong></td><td data-label="What you run"><strong>S2</strong> the planning loop: <code>/dependency-orchestrator</code> · <code>/stories-to-issues</code> · <code>/reconcile-stories</code></td><td data-label="Who">PM</td></tr>
+              <tr><td data-label="How often"><strong>Continuously</strong></td><td data-label="What you run"><strong>S2</strong> the planning loop: <code>/project-horizon</code> · <code>/stories-to-issues</code> · <code>/reconcile-stories</code></td><td data-label="Who">PM</td></tr>
               <tr><td data-label="How often"><strong>Continuously</strong></td><td data-label="What you run"><strong>S3</strong> architecture guardrails: <code>/arch-tests-plan</code> · <code>/arch-tests-gen</code> · <code>/arch-tests-gen-feature</code></td><td data-label="Who">Architect / Tech Lead</td></tr>
               <tr><td data-label="How often"><strong>Once per story</strong></td><td data-label="What you run"><strong>Step 1</strong> Explore → <strong>Step 2</strong> Spec → <em>HITL 1</em> → <strong>Step 3</strong> Tickets → <em>HITL 2</em></td><td data-label="Who">Developer</td></tr>
               <tr><td data-label="How often"><strong>Once per issue</strong></td><td data-label="What you run"><strong>Step 4</strong> Build with <code>/do-work</code>, then push and open an MR</td><td data-label="Who">Developer or agent</td></tr>
@@ -1096,7 +1096,7 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
         <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:8px;">
 
           <div>
-            <div style="margin-bottom:4px;"><strong>Gap 1: No build sequencing</strong> ➔ <code>/dependency-orchestrator</code> <span class="chip chip-plus">[+]</span></div>
+            <div style="margin-bottom:4px;"><strong>Gap 1: No build sequencing</strong> ➔ <code>/project-horizon</code> <span class="chip chip-plus">[+]</span></div>
             <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Without sequencing, teams guess what to build first. In the S2 planning loop, Eitri maps dependencies across your stories to generate a PM report (estimates &amp; critical path) and a developer delivery plan, then keeps that plan current as stories close and new ones arrive.</p>
           </div>
 
@@ -1161,22 +1161,22 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
 
   <h2 id="planning-sequencing">Continuous Tracks (S2 · S3)</h2>
 
-  <div class="step-card" id="dependency-orchestrator">
+  <div class="step-card" id="project-horizon">
     <div class="step-header">
       <div class="step-num">S2</div>
       <div>
-        <div class="step-title"><code>/dependency-orchestrator</code> <span class="chip chip-plus">[+]</span></div>
+        <div class="step-title"><code>/project-horizon</code> <span class="chip chip-plus">[+]</span></div>
         <div class="step-subtitle">Story sequencing — builds a delivery wave plan before any code is written</div>
       </div>
     </div>
     <div class="step-body">
       <div class="video-wrap">
         <video controls style="width: 100%; border-radius: var(--radius); border: 1px solid var(--border); display: block; background: #111827;">
-          <source src="videos/dependency-orchestrator.mp4" type="video/mp4">
+          <source src="videos/project-horizon.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
         <div class="video-caption">
-          <span class="video-caption-title">/dependency-orchestrator — Story Sequencing &amp; Wave Planning</span>
+          <span class="video-caption-title">/project-horizon — Story Sequencing &amp; Wave Planning</span>
         </div>
       </div>
       <details class="step-details"><summary>Video Recap</summary>
@@ -1666,12 +1666,12 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
       </div>
 
       <div class="quiz-question">
-        <h3>2. What critical planning artefact does <code>/dependency-orchestrator</code> produce before any code is written?</h3>
+        <h3>2. What critical planning artefact does <code>/project-horizon</code> produce before any code is written?</h3>
         <label class="quiz-option"><input type="radio" name="q2" value="a"><span>A DAG-based wave plan that sequences user stories in dependency order for PM and dev teams</span></label>
         <label class="quiz-option"><input type="radio" name="q2" value="b"><span>A compliance audit report of the TRD against IM8 and ARC governance control frameworks</span></label>
         <label class="quiz-option"><input type="radio" name="q2" value="c"><span>A set of runnable ArchUnit boundary tests derived from the project's wayfinder ADRs</span></label>
         <label class="quiz-option"><input type="radio" name="q2" value="d"><span>A set of vertical tracer-bullet issues decomposed from the compliance-approved TRD directly</span></label>
-        <div class="quiz-explanation"><strong>Why (a) is correct:</strong> <code>/dependency-orchestrator</code> builds a DAG-based wave plan — the story-sequencing layer Matt Pocock's harness has no equivalent of. Option (b) describes <code>/spec-compliance</code>, (c) describes <code>/arch-tests-gen</code>, and (d) describes <code>/to-tickets</code>.</div>
+        <div class="quiz-explanation"><strong>Why (a) is correct:</strong> <code>/project-horizon</code> builds a DAG-based wave plan — the story-sequencing layer Matt Pocock's harness has no equivalent of. Option (b) describes <code>/spec-compliance</code>, (c) describes <code>/arch-tests-gen</code>, and (d) describes <code>/to-tickets</code>.</div>
       </div>
 
       <div class="quiz-question">

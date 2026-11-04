@@ -1747,7 +1747,7 @@
         <div>
           <div style="margin-bottom:4px;"><strong>Phase 2: Architecture Standards</strong></div>
           <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Add your core boundaries to
-            the <code>dependency-orchestrator</code> foundation templates, and map your technical standards in
+            the <code>project-horizon</code> foundation templates, and map your technical standards in
             <code>configs/standards.md</code>. This ensures the correct standards are automatically linked to every
             story in your delivery schedule.</p>
         </div>
@@ -1800,7 +1800,7 @@
           <tr>
             <td data-label="Phase"><strong>2. Application Architecture Standards</strong></td>
             <td data-label="What to inject">Shared architecture standards, integration recipes, ADR templates</td>
-            <td data-label="Skill(s) that consume it"><code>/dependency-orchestrator</code>, <code>/wayfinder</code>
+            <td data-label="Skill(s) that consume it"><code>/project-horizon</code>, <code>/wayfinder</code>
             </td>
             <td data-label="Cost of skipping">Stories are decomposed without structural constraints, causing upstream
               architectural flaws to propagate into every ticket</td>
@@ -1833,7 +1833,7 @@
       <div class="callout-title">Shift before the phase — the core injection rule</div>
       <p>Context must be ready <em>before</em> the workflow step that consumes it. A compliance policy written after
         <code>/spec-compliance</code> has already run won't be audited. An OKF standard registered after
-        <code>/dependency-orchestrator</code> won't appear in the Dev Delivery Plan. Treat the five phases above as a
+        <code>/project-horizon</code> won't appear in the Dev Delivery Plan. Treat the five phases above as a
         <strong>preparation checklist</strong>, not a reactive one: complete each phase's setup before invoking the
         corresponding skill.</p>
     </div>
@@ -2015,7 +2015,7 @@
             <div>
               <div style="margin-bottom:4px;"><strong>3. Register Them in the Orchestrator</strong> ➔ <code>configs/standards.md</code></div>
               <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">The orchestrator's
-                single source of truth for standards is <code>skills/dependency-orchestrator/configs/standards.md</code>.
+                single source of truth for standards is <code>skills/project-horizon/configs/standards.md</code>.
                 You do not tag standards on your stories. During backwards mapping, each derived task node is matched against
                 the file's <strong>Node to Standard Mapping</strong> rules, and a match sets that node's
                 <code>appfw_standard</code> field. To add your own standard, extend three sections:</p>
@@ -2330,7 +2330,7 @@ export BEDROCK_KB_TAG_VALUE="emr-system"</code></pre>
               AWS Bedrock S3 data source</span></label>
           <div class="quiz-explanation"><strong>Why (b) is correct:</strong> Phase 2 governs architectural standards.
             Registering your custom FHIR profile in <code>configs/standards.md</code> (catalog plus a node-mapping rule) allows the
-            <code>/dependency-orchestrator</code> to automatically surface it as a requirement in the Dev Delivery Plan.
+            <code>/project-horizon</code> to automatically surface it as a requirement in the Dev Delivery Plan.
             Option (a) Phase 3 is for compliance controls. Option (c) Phase 5 is for code review conventions. Option (d)
             Phase 4 Bedrock is for implementation-time coding guidance.</div>
         </div>
@@ -2419,7 +2419,7 @@ export BEDROCK_KB_TAG_VALUE="emr-system"</code></pre>
           <label class="quiz-option"><input type="radio" name="q7"
               value="c"><span><code>skills/do-work/common/kb-router.md</code></span></label>
           <label class="quiz-option"><input type="radio" name="q7"
-              value="d"><span><code>skills/dependency-orchestrator/configs/standards.md</code></span></label>
+              value="d"><span><code>skills/project-horizon/configs/standards.md</code></span></label>
           <div class="quiz-explanation"><strong>Why (c) is correct:</strong> During Phase 4, <code>kb-router.md</code>
             is the exact file that maps code signals (like file extensions or import patterns) to Bedrock KB query
             prefixes, ensuring the right documentation is retrieved automatically for each implementation context.

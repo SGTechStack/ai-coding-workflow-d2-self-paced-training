@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     (function() {
-      var saved = localStorage.getItem('eitri-theme');
+      var saved = localStorage.getItem('forge-theme');
       var preferred = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       if (preferred === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
     })();
@@ -767,12 +767,12 @@
 <body>
 <nav class="topnav">
   <div class="topnav-inner">
-    <a href="eitri-overview.html" class="topnav-brand">Eitri Agentic Dev Workflow</a>
+    <a href="forge-overview.html" class="topnav-brand">Forge Agentic Dev Workflow</a>
     <div class="topnav-divider"></div>
     <div class="topnav-links">
       <a href="index.html" class="topnav-link active"><span class="topnav-step">P</span>Prerequisites</a>
       <a href="00-pm-ba-workflow.html" class="topnav-link"><span class="topnav-step">L0</span>PO Workflow</a>
-      <a href="01-eitri-skills.html" class="topnav-link"><span class="topnav-step">L1</span>Eitri Skills</a>
+      <a href="01-forge-skills.html" class="topnav-link"><span class="topnav-step">L1</span>Forge Skills</a>
       <a href="02-team-context-ingestion.html" class="topnav-link"><span class="topnav-step">L2</span>Team Context</a>
     </div>
     <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
@@ -799,14 +799,14 @@
   <!-- Hero -->
   <p class="lesson-label">Prerequisites — Matt Pocock's Workflow · LLM & Agent Foundations</p>
   <h1>Foundations of Agentic Engineering</h1>
-  <p class="lead">The Eitri workflow is built on two foundations: Matt Pocock's Agentic Engineering Workflow and the Large Language Model (LLM) & agent concepts you need to understand, extend, and refine it. Complete both tracks before starting Lesson 1.</p>
+  <p class="lead">The Forge workflow is built on two foundations: Matt Pocock's Agentic Engineering Workflow and the Large Language Model (LLM) & agent concepts you need to understand, extend, and refine it. Complete both tracks before starting Lesson 1.</p>
 
   <div class="callout blue">
     <div class="callout-title">How the lessons connect</div>
     <ul>
       <li><strong>This page (Prerequisites):</strong> Learn the baseline Matt Pocock workflow and the underlying LLM foundations.</li>
       <li><strong><a href="00-pm-ba-workflow.html">Lesson 0</a>:</strong> Follow the Product Owner journey from drafting user stories to generating a delivery plan.</li>
-      <li><strong><a href="01-eitri-skills.html">Lesson 1</a>:</strong> Discover what Eitri adds to each step of the baseline workflow and how to use the new skills.</li>
+      <li><strong><a href="01-forge-skills.html">Lesson 1</a>:</strong> Discover what Forge adds to each step of the baseline workflow and how to use the new skills.</li>
       <li><strong><a href="02-team-context-ingestion.html">Lesson 2</a>:</strong> Learn how to inject your team's specific requirements so the workflow enforces your local standards.</li>
     </ul>
   </div>
@@ -819,13 +819,13 @@
     <div class="track-badge mp">A</div>
     <div>
       <div class="track-title">Matt Pocock's Agentic Engineering Workflow</div>
-      <div class="track-desc">Chosen as the Eitri foundation for its lightweight, specification-first discipline. Eitri then extends each step in his workflow.</div>
+      <div class="track-desc">Chosen as the Forge foundation for its lightweight, specification-first discipline. Forge then extends each step in his workflow.</div>
     </div>
   </div>
 
   <div class="callout blue" style="margin: 0 0 12px;">
     <div class="callout-title">How this aligns with our direction toward SPDD</div>
-    <p style="margin: 0;">Our organisation is moving toward <strong>Structured-Prompt-Driven Development (SPDD)</strong> from ThoughtWorks, which requires attending a paid course. Matt Pocock's workflow is a strong alternative that aligns to the same spec-driven development principles. Since the Eitri skills are grounded in spec-driven development principles, they apply directly within an SPDD workflow, so nothing needs to change.</p>
+    <p style="margin: 0;">Our organisation is moving toward <strong>Structured-Prompt-Driven Development (SPDD)</strong> from ThoughtWorks, which requires attending a paid course. Matt Pocock's workflow is a strong alternative that aligns to the same spec-driven development principles. Since the Forge skills are grounded in spec-driven development principles, they apply directly within an SPDD workflow, so nothing needs to change.</p>
   </div>
 
   <div style="margin: 0 0 16px; padding: 16px 18px; background: var(--accent-orange-bg); border: 1px solid var(--accent-orange-border); border-left: 4px solid var(--orange); border-radius: var(--radius);">
@@ -1092,7 +1092,7 @@
         </div>
         <div class="concept">
           <div class="concept-name">Agent Skills</div>
-          <div class="concept-desc">Reusable agent capabilities packaged as <code>SKILL.md</code> files containing instructions, scripts, and resources, each invoked via a slash command. Progressive disclosure keeps the context footprint minimal: only each skill's name and one-line description load at startup. Full instructions load only when a skill is actually invoked, so adding more skills does not bloat every session. This is how Eitri extends Matt Pocock's workflow without modifying its core.</div>
+          <div class="concept-desc">Reusable agent capabilities packaged as <code>SKILL.md</code> files containing instructions, scripts, and resources, each invoked via a slash command. Progressive disclosure keeps the context footprint minimal: only each skill's name and one-line description load at startup. Full instructions load only when a skill is actually invoked, so adding more skills does not bloat every session. This is how Forge extends Matt Pocock's workflow without modifying its core.</div>
         </div>
         <div class="key-articles">
           <div class="key-articles-label">Key articles to read</div>
@@ -1185,7 +1185,7 @@
             <li style="font-size: 0.82rem; color: var(--text-muted);"><strong><a href="https://github.com/obra/superpowers" target="_blank">Obra Superpower</a></strong>: spec-first workflow tooling</li>
             <li style="font-size: 0.82rem; color: var(--text-muted);"><strong><a href="https://www.aihero.dev/plan-mode-introduction" target="_blank">Default Coding Agent's Plan Mode</a></strong>: the built-in planning step in tools like Claude Code before execution begins</li>
           </ul>
-          <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 10px;"><strong>Why was Matt Pocock's workflow chosen for Eitri?</strong> Because it is incredibly lightweight and flexible. While agentic frameworks like Spec Kit or GSD mandate specific directory structures, multi-file templates, and dedicated CLIs, Pocock's workflow simply relies on a folder of composable, conversational skills. You only invoke the skills you need (like <code>/grill-me</code>). The agent actively interviews you to extract requirements and then generates a single <code>plan.md</code>. It gives you the discipline of a spec-first process with near-zero overhead and no rigid lock-in.</p>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 10px;"><strong>Why was Matt Pocock's workflow chosen for Forge?</strong> Because it is incredibly lightweight and flexible. While agentic frameworks like Spec Kit or GSD mandate specific directory structures, multi-file templates, and dedicated CLIs, Pocock's workflow simply relies on a folder of composable, conversational skills. You only invoke the skills you need (like <code>/grill-me</code>). The agent actively interviews you to extract requirements and then generates a single <code>plan.md</code>. It gives you the discipline of a spec-first process with near-zero overhead and no rigid lock-in.</p>
         </div>
         <div class="concept">
           <div class="concept-name">Test-Driven Development (TDD)</div>
@@ -1322,8 +1322,8 @@
   <!-- CTA -->
   <div class="cta-block">
     <div class="cta-label">Prerequisites complete</div>
-    <div class="cta-title">Ready to see what Eitri adds?</div>
-    <a class="cta-btn" href="01-eitri-skills.html">Start Lesson 1 →</a>
+    <div class="cta-title">Ready to see what Forge adds?</div>
+    <a class="cta-btn" href="01-forge-skills.html">Start Lesson 1 →</a>
   </div>
 
 
@@ -1381,12 +1381,12 @@
       var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       if (isDark) {
         document.documentElement.removeAttribute('data-theme');
-        localStorage.setItem('eitri-theme', 'light');
+        localStorage.setItem('forge-theme', 'light');
         btn.setAttribute('aria-label', 'Switch to dark mode');
         btn.setAttribute('title', 'Switch to dark mode');
       } else {
         document.documentElement.setAttribute('data-theme', 'dark');
-        localStorage.setItem('eitri-theme', 'dark');
+        localStorage.setItem('forge-theme', 'dark');
         btn.setAttribute('aria-label', 'Switch to light mode');
         btn.setAttribute('title', 'Switch to light mode');
       }

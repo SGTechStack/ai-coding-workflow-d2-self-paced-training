@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     (function() {
-      var saved = localStorage.getItem('eitri-theme');
+      var saved = localStorage.getItem('forge-theme');
       var preferred = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       if (preferred === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
     })();
@@ -898,12 +898,12 @@
 <body>
 <nav class="topnav">
   <div class="topnav-inner">
-    <a href="eitri-overview.html" class="topnav-brand">Eitri Agentic Dev Workflow</a>
+    <a href="forge-overview.html" class="topnav-brand">Forge Agentic Dev Workflow</a>
     <div class="topnav-divider"></div>
     <div class="topnav-links">
       <a href="index.html" class="topnav-link"><span class="topnav-step">P</span>Prerequisites</a>
       <a href="00-pm-ba-workflow.html" class="topnav-link"><span class="topnav-step">L0</span>PO Workflow</a>
-      <a href="01-eitri-skills.html" class="topnav-link active"><span class="topnav-step">L1</span>Eitri Skills</a>
+      <a href="01-forge-skills.html" class="topnav-link active"><span class="topnav-step">L1</span>Forge Skills</a>
       <a href="02-team-context-ingestion.html" class="topnav-link"><span class="topnav-step">L2</span>Team Context</a>
     </div>
     <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
@@ -914,7 +914,7 @@
 </nav>
 <aside class="page-sidenav">
   <div class="sidenav-label">On this page</div>
-  <a href="#workflow-overview" class="sidenav-link">Eitri Agentic Dev Workflow</a>
+  <a href="#workflow-overview" class="sidenav-link">Forge Agentic Dev Workflow</a>
 
   <button class="sidenav-toggle" data-target="snav-planning" data-href="#planning-sequencing">Planning &amp; Story Sequencing <span class="snav-chevron">▾</span></button>
   <div class="snav-group" id="snav-planning">
@@ -950,9 +950,9 @@
 
   <!-- Hero -->
   <div class="lesson-hero">
-    <p class="lesson-label">Lesson 1 of 2 — Eitri Agentic Dev Workflow <span class="chip chip-pass">✦ Hands on</span></p>
+    <p class="lesson-label">Lesson 1 of 2 — Forge Agentic Dev Workflow <span class="chip chip-pass">✦ Hands on</span></p>
     <h1>What Was Built on Top of Matt Pocock</h1>
-    <p class="lead">Matt Pocock's workflow covers the full idea-to-ship cycle but does not sequence stories in dependency order, enforce architectural boundaries in code, apply government compliance policies, or verify that tickets are well-specified before implementation begins. Eitri adds each of these checks at the step in the workflow where it belongs.</p>
+    <p class="lead">Matt Pocock's workflow covers the full idea-to-ship cycle but does not sequence stories in dependency order, enforce architectural boundaries in code, apply government compliance policies, or verify that tickets are well-specified before implementation begins. Forge adds each of these checks at the step in the workflow where it belongs.</p>
     <div style="margin-top: 16px; padding: 14px 18px; background: var(--border-light); border-radius: var(--radius); border-left: 3px solid var(--orange);">
       <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange); margin-bottom: 10px;">By the end of this lesson you will know:</div>
       <ul style="padding-left: 16px; display: flex; flex-direction: column; gap: 6px; margin: 0;">
@@ -966,10 +966,10 @@
 
   <div class="callout blue">
     <div class="callout-title">Pre-requisite setup for this hands-on lesson</div>
-    <p>To internalise the workflow, you can run through each skill hands-on in your own repository. Install the <a href="https://github.com/SGTechStack/ai-coding-workflow-d2" target="_blank">Eitri skills</a> on top of your existing Matt Pocock setup before starting:</p>
+    <p>To internalise the workflow, you can run through each skill hands-on in your own repository. Install the <a href="https://github.com/SGTechStack/ai-coding-workflow-d2" target="_blank">Forge skills</a> on top of your existing Matt Pocock setup before starting:</p>
     <div class="emr-example" style="margin-top:10px">
       <div class="emr-example-label">Terminal</div>
-      <pre><code># Install Eitri skills
+      <pre><code># Install Forge skills
 npx skills add https://github.com/SGTechStack/ai-coding-workflow-d2 --all
 
 # Clone the AppStandards repository
@@ -977,7 +977,7 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
     </div>
     <p style="margin-top:8px; font-size: 0.8rem;"><em>Note: The <a href="https://github.com/SGTechStack/App-Standards" target="_blank">AppStandards</a> repository contains the standard patterns/design decisions, implementation recipes, and grilling questions that the agent references to ensure code is generated according to organisational conventions.</em></p>
   </div>
-  <h2 id="workflow-overview">Eitri Agentic Dev Workflow</h2>
+  <h2 id="workflow-overview">Forge Agentic Dev Workflow</h2>
 
   <div class="step-card">
     <div class="step-header">
@@ -993,7 +993,7 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
           Your browser does not support the video tag.
         </video>
         <div class="video-caption">
-          <span class="video-caption-title">Overview: The Eitri Agentic Dev Workflow</span>
+          <span class="video-caption-title">Overview: The Forge Agentic Dev Workflow</span>
           <span class="video-duration">~ 4–5 min</span>
         </div>
       </div>
@@ -1001,39 +1001,39 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
       <details class="step-details">
         <summary>Video Recap</summary>
 
-        <a href="images/eitri-workflow.html" target="_blank" style="display:block;margin-bottom:20px;" title="Open full workflow diagram">
-          <img src="images/eitri-workflow-preview.png" alt="Eitri enhanced workflow diagram showing all 5 phases with skills, HITL gates, and the do-work self-steering loop" style="width:100%;border-radius:10px;border:1px solid #E2E8F0;box-shadow:0 4px 16px rgba(0,0,0,0.08);transition:box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.15)'" onmouseout="this.style.boxShadow='0 4px 16px rgba(0,0,0,0.08)'">
+        <a href="images/forge-workflow.html" target="_blank" style="display:block;margin-bottom:20px;" title="Open full workflow diagram">
+          <img src="images/forge-workflow-preview.png" alt="Forge enhanced workflow diagram showing all 5 phases with skills, HITL gates, and the do-work self-steering loop" style="width:100%;border-radius:10px;border:1px solid #E2E8F0;box-shadow:0 4px 16px rgba(0,0,0,0.08);transition:box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.15)'" onmouseout="this.style.boxShadow='0 4px 16px rgba(0,0,0,0.08)'">
           <p style="text-align:center;font-size:12px;color:#64748B;margin:6px 0 0;">Click to open the full interactive diagram</p>
         </a>
 
-<p style="margin-bottom: 20px; font-size: 0.95rem;">Eitri is a suite of custom AI skills built on top of Matt Pocock's foundational five-phase workflow (Architecture, Specification, Decomposition, Implementation, and Closeout). While the baseline workflow is strong, applying it to a government enterprise environment exposes <strong>four critical gaps</strong> that Eitri fills:</p>
+<p style="margin-bottom: 20px; font-size: 0.95rem;">Forge is a suite of custom AI skills built on top of Matt Pocock's foundational five-phase workflow (Architecture, Specification, Decomposition, Implementation, and Closeout). While the baseline workflow is strong, applying it to a government enterprise environment exposes <strong>four critical gaps</strong> that Forge fills:</p>
 
-        <h3 style="margin:24px 0 14px;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);">How Eitri fills the gaps</h3>
+        <h3 style="margin:24px 0 14px;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);">How Forge fills the gaps</h3>
         <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:8px;">
 
           <div>
             <div style="margin-bottom:4px;"><strong>Gap 1: No build sequencing</strong> ➔ <code>/dependency-orchestrator</code> <span class="chip chip-plus">[+]</span></div>
-            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Without sequencing, teams guess what to build first. In Phase 1 (Architecture), Eitri maps out dependencies across your stories to generate a PM delivery report (estimates &amp; critical path) and a developer wave plan before any code is written.</p>
+            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Without sequencing, teams guess what to build first. In Phase 1 (Architecture), Forge maps out dependencies across your stories to generate a PM delivery report (estimates &amp; critical path) and a developer wave plan before any code is written.</p>
           </div>
 
           <div>
             <div style="margin-bottom:4px;"><strong>Gap 2: Architectural drift</strong> ➔ <code>/arch-tests-plan</code> &amp; <code>/arch-tests-gen</code> <span class="chip chip-plus">[+]</span></div>
-            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Nothing stops code from drifting between layers. Eitri converts your architectural boundaries into automated, build-failing tests. If a developer violates a rule, the build fails immediately rather than waiting for a code review.</p>
+            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Nothing stops code from drifting between layers. Forge converts your architectural boundaries into automated, build-failing tests. If a developer violates a rule, the build fails immediately rather than waiting for a code review.</p>
           </div>
 
           <div>
             <div style="margin-bottom:4px;"><strong>Gap 3: Missing compliance checks</strong> ➔ <code>/spec-compliance</code> <span class="chip chip-plus">[+]</span></div>
-            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Catching a security violation during the specification phase is a simple document edit; catching it later causes massive rework. In Phase 2, Eitri automatically audits the TRD against policies like IM8 and ARC before the <strong>TRD Sign-off</strong> gate.</p>
+            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Catching a security violation during the specification phase is a simple document edit; catching it later causes massive rework. In Phase 2, Forge automatically audits the TRD against policies like IM8 and ARC before the <strong>TRD Sign-off</strong> gate.</p>
           </div>
 
           <div>
             <div style="margin-bottom:4px;"><strong>Gap 4: Vague ticket instructions</strong> ➔ <code>/issue-verification</code> <span class="chip chip-plus">[+]</span></div>
-            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">An agent stalls on vague tickets. In Phase 3, Eitri verifies that every ticket covers all layers, is demoable, and has unambiguous criteria before publishing them to the tracker and advancing to the <strong>Ticket Sign-off</strong> gate.</p>
+            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">An agent stalls on vague tickets. In Phase 3, Forge verifies that every ticket covers all layers, is demoable, and has unambiguous criteria before publishing them to the tracker and advancing to the <strong>Ticket Sign-off</strong> gate.</p>
           </div>
           
           <div style="margin-top: 8px;">
             <div style="margin-bottom:4px;"><strong>Bonus: The Self-Steering Loop</strong> ➔ <code>/do-work</code> <span class="chip chip-plus">[+]</span></div>
-            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">The baseline implement skill runs in a single pass. In Phase 4, Eitri wraps implementation in a self-steering engine: build (TDD) ➔ AI code review ➔ automated quality gates. If any check fails, the engine instantly triggers a fix-and-retry loop until every gate is green.</p>
+            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">The baseline implement skill runs in a single pass. In Phase 4, Forge wraps implementation in a self-steering engine: build (TDD) ➔ AI code review ➔ automated quality gates. If any check fails, the engine instantly triggers a fix-and-retry loop until every gate is green.</p>
           </div>
 
           <div style="margin-top: 8px;">
@@ -1048,7 +1048,7 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
   </div>
 
   <div style="margin: 44px 0 24px; padding-top: 24px; border-top: 1px dashed var(--border);">
-    <p class="lead" style="margin: 0; color: var(--text);">The sections below walk through each Eitri skill in workflow order — what gap it fills, what it produces, and how it connects to the next step. Each section maps to a phase in the diagram above.</p>
+    <p class="lead" style="margin: 0; color: var(--text);">The sections below walk through each Forge skill in workflow order — what gap it fills, what it produces, and how it connects to the next step. Each section maps to a phase in the diagram above.</p>
   </div>
 
   <div class="callout blue" style="margin-bottom:24px">
@@ -1094,7 +1094,7 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
         </div>
       </div>
       <details class="step-details"><summary>Video Recap</summary>
-      <p style="margin-bottom: 0px; font-size: 0.95rem;"><em>Video coming soon.</em> Eitri maps out dependencies across your stories to generate a PM delivery report (estimates &amp; critical path) and a developer wave plan before any code is written.</p>
+      <p style="margin-bottom: 0px; font-size: 0.95rem;"><em>Video coming soon.</em> Forge maps out dependencies across your stories to generate a PM delivery report (estimates &amp; critical path) and a developer wave plan before any code is written.</p>
       </details>
     </div>
   </div>
@@ -1118,7 +1118,7 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
         </div>
       </div>
       <details class="step-details"><summary>Video Recap</summary>
-      <p style="margin-bottom: 0px; font-size: 0.95rem;"><em>Video coming soon.</em> Eitri converts your architectural boundaries into automated, build-failing tests. If a developer violates a rule, the build fails immediately rather than waiting for a code review.</p>
+      <p style="margin-bottom: 0px; font-size: 0.95rem;"><em>Video coming soon.</em> Forge converts your architectural boundaries into automated, build-failing tests. If a developer violates a rule, the build fails immediately rather than waiting for a code review.</p>
       </details>
     </div>
   </div>
@@ -1148,7 +1148,7 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
         </div>
       </div>
       <details class="step-details"><summary>Video Recap</summary>
-      <p style="margin-bottom: 0px; font-size: 0.95rem;"><em>Video coming soon.</em> Eitri automatically audits the TRD against policies like IM8 and ARC before the TRD Sign-off gate. Catching a security violation here is a simple document edit; catching it later causes massive rework.</p>
+      <p style="margin-bottom: 0px; font-size: 0.95rem;"><em>Video coming soon.</em> Forge automatically audits the TRD against policies like IM8 and ARC before the TRD Sign-off gate. Catching a security violation here is a simple document edit; catching it later causes massive rework.</p>
       </details>
     </div>
   </div>
@@ -1175,7 +1175,7 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
         </div>
       </div>
       <details class="step-details"><summary>Video Recap</summary>
-      <p style="margin-bottom: 0px; font-size: 0.95rem;"><em>Video coming soon.</em> Eitri verifies that every ticket covers all layers, is demoable, and has unambiguous criteria before publishing them to the tracker and advancing to the Ticket Sign-off gate.</p>
+      <p style="margin-bottom: 0px; font-size: 0.95rem;"><em>Video coming soon.</em> Forge verifies that every ticket covers all layers, is demoable, and has unambiguous criteria before publishing them to the tracker and advancing to the Ticket Sign-off gate.</p>
       </details>
     </div>
   </div>
@@ -1556,12 +1556,12 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
       var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       if (isDark) {
         document.documentElement.removeAttribute('data-theme');
-        localStorage.setItem('eitri-theme', 'light');
+        localStorage.setItem('forge-theme', 'light');
         btn.setAttribute('aria-label', 'Switch to dark mode');
         btn.setAttribute('title', 'Switch to dark mode');
       } else {
         document.documentElement.setAttribute('data-theme', 'dark');
-        localStorage.setItem('eitri-theme', 'dark');
+        localStorage.setItem('forge-theme', 'dark');
         btn.setAttribute('aria-label', 'Switch to light mode');
         btn.setAttribute('title', 'Switch to light mode');
       }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lesson 1 — What Was Built on Top of Matt Pocock</title>
+  <title>Lesson 1 — Forge Standards and Verification</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -83,11 +83,6 @@
     [data-theme="dark"] .chip-plus { background: var(--accent-orange-bg); border-color: var(--accent-orange-border); }
     [data-theme="dark"] .emr-example-label { background: var(--accent-blue-bg); }
     [data-theme="dark"] .copy-btn { background: var(--surface); }
-    [data-theme="dark"] .flow-skill.mp { color: var(--text-subtle); }
-    [data-theme="dark"] .flow-skill.mp code { background: var(--border-light); color: var(--text-subtle); }
-    [data-theme="dark"] .flow-skill.mp .flow-num { background: var(--border); color: var(--text-muted); }
-    [data-theme="dark"] .flow-sep { color: var(--border); }
-    [data-theme="dark"] .flow-skill.mp .flow-desc { color: var(--text-subtle); }
 
     body {
       font-family: var(--font-sans);
@@ -103,39 +98,6 @@
       margin: 0 auto;
       padding: 40px 24px 80px;
     }
-
-    /* ── Lesson nav breadcrumb ── */
-    .lesson-breadcrumb {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 32px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-    .lesson-breadcrumb .course-tag {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .lesson-breadcrumb .pill {
-      background: var(--accent-orange-bg);
-      color: var(--orange);
-      border: 1px solid var(--accent-orange-border);
-      border-radius: 99px;
-      padding: 2px 10px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .progress-dots { display: flex; gap: 6px; align-items: center; }
-    .dot {
-      width: 8px; height: 8px; border-radius: 99px;
-      background: var(--border);
-    }
-    .dot.active { background: var(--orange); width: 22px; border-radius: 4px; }
 
     /* ── Lesson hero ── */
     .lesson-hero {
@@ -251,14 +213,6 @@
       padding: 0;
       border-radius: 0;
     }
-    .pre-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--text-subtle);
-      margin: 18px 0 4px;
-    }
 
     /* ── Chips ── */
     .chip {
@@ -274,9 +228,7 @@
     }
     .chip-plus { background: #fff3e0; color: var(--orange); border: 1px solid #fed7aa; }
     .chip-mp   { background: #f3f4f6; color: #6b7280; border: 1px solid #d1d5db; }
-    .chip-wave { background: var(--accent-blue-bg); color: var(--accent-blue-text); border: 1px solid var(--accent-blue-border); }
     .chip-pass { background: var(--accent-green-bg); color: var(--green); border: 1px solid var(--accent-green-border); }
-    .chip-fail { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
 
     /* ── Callouts ── */
     .callout {
@@ -387,7 +339,6 @@
     .output-row:last-child { border-bottom: none; }
     .output-row .label { font-weight: 600; flex-shrink: 0; min-width: 150px; color: var(--text); }
     .output-row .value { flex: 1; font-weight: 500; }
-    .output-row .note { color: var(--text-muted); font-size: 0.8rem; flex: 1 0 100%; padding-left: 2px; }
 
     /* ── EMR examples ── */
     .emr-example {
@@ -426,102 +377,6 @@
     .copy-btn:hover { background: var(--orange); color: white; border-color: var(--orange); }
     .copy-btn.copied { background: var(--green); color: white; border-color: var(--green); }
     .emr-example pre { border-radius: 0; }
-
-    /* ── Workflow overview (collapsible) ── */
-    .workflow-overview {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      margin: 28px 0;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      padding: 22px 22px 10px;
-      background: var(--surface);
-    }
-
-    .flow-legend {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      padding: 10px 16px;
-      background: var(--border-light);
-      border-bottom: 1px solid var(--border);
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      flex-wrap: wrap;
-    }
-    .flow-legend-item { display: flex; align-items: center; gap: 5px; }
-    .flow-phases { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
-
-    .flow-phase {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .flow-phase-header {
-      background: var(--border-light);
-      font-size: 0.67rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      padding: 7px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .flow-skill {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--border-light);
-      font-size: 0.82rem;
-      line-height: 1.3;
-    }
-    .flow-skill:last-child { border-bottom: none; }
-    .flow-skill.mp { color: #9ca3af; }
-    .flow-skill.mp code { background: #f5f6f7; color: #9ca3af; }
-    .flow-num {
-      min-width: 22px; height: 22px; padding: 0 4px;
-      border-radius: 99px;
-      font-size: 0.6rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: var(--orange);
-      color: white;
-    }
-    .flow-skill.mp .flow-num { background: #d1d5db; color: #6b7280; }
-    .flow-name { flex-shrink: 0; }
-    .flow-sep  { color: #d1d5db; flex-shrink: 0; }
-    .flow-desc { color: var(--text-muted); font-size: 0.75rem; }
-    .flow-skill.mp .flow-desc { color: #c5cad3; }
-    .flow-gate {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      background: var(--accent-blue-bg);
-      border-top: 1px solid var(--accent-blue-border);
-      border-bottom: 1px solid var(--accent-blue-border);
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--accent-blue-text);
-    }
-    .flow-gate::before { content: '✋'; font-size: 0.85rem; }
-
-    /* ── Sources ── */
-    .sources {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-    }
-    .sources strong { color: var(--text); display: block; margin-bottom: 6px; }
-    .sources ul { margin: 0; padding-left: 16px; }
-    .sources li { margin: 4px 0; }
 
     /* ── Quiz ── */
     .quiz {
@@ -718,97 +573,6 @@
     html:not([data-theme="dark"]) .moon { display: block; }
     html[data-theme="dark"] .sun { display: block; }
 
-    /* ── Video embeds ── */
-    .video-wrap { margin: 20px 0 24px; }
-    .video-placeholder {
-      position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      background: #111827;
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-    .video-placeholder-inner {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      background: repeating-linear-gradient(
-        45deg,
-        transparent,
-        transparent 10px,
-        rgba(255,255,255,.018) 10px,
-        rgba(255,255,255,.018) 20px
-      );
-    }
-    .video-play-btn {
-      width: 52px; height: 52px;
-      border-radius: 99px;
-      background: var(--orange);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      color: white;
-      box-shadow: 0 4px 18px rgba(234,88,12,.45);
-    }
-    .video-placeholder-label {
-      font-size: 0.68rem;
-      color: rgba(255,255,255,.38);
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-    }
-    .video-caption {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 8px;
-    }
-    .video-caption-title {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .video-duration {
-      font-size: 0.7rem;
-      font-weight: 700;
-      background: var(--border-light);
-      color: var(--text-muted);
-      padding: 2px 9px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* ── Collapsible step details ── */
-    .step-details { margin-top: 14px; }
-    .step-details > summary {
-      padding: 10px 0;
-      border-top: 1px solid var(--border);
-      cursor: pointer;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      user-select: none;
-      transition: color 0.15s;
-    }
-    .step-details > summary::-webkit-details-marker { display: none; }
-    .step-details > summary::after { content: '▸ expand'; font-size: 0.68rem; font-weight: 600; color: var(--blue-light); }
-    .step-details[open] > summary::after { content: '▾ collapse'; }
-    .step-details > summary:hover { color: var(--text); }
-    .step-details[open] > summary { padding-bottom: 14px; margin-bottom: 4px; }
-
     @media (max-width: 640px) {
       h1 { font-size: 1.6rem; }
       .step-header { flex-wrap: wrap; }
@@ -857,15 +621,6 @@
     }
     .sidenav-link:hover { color: var(--text); background: var(--border-light); text-decoration: none; }
     .sidenav-link.active { color: var(--orange); font-weight: 600; border-left-color: var(--orange); background: var(--accent-orange-bg); }
-    .sidenav-section-label {
-      display: block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--text);
-      padding: 8px 12px 2px;
-      margin-top: 4px;
-      letter-spacing: 0.02em;
-    }
     .sidenav-sub { padding-left: 22px; font-size: 0.71rem; }
     .sidenav-toggle {
       display: flex;
@@ -915,33 +670,28 @@
 <aside class="page-sidenav">
   <div class="sidenav-label">On this page</div>
   <a href="#workflow-overview" class="sidenav-link">Forge Agentic Dev Workflow</a>
+  <a href="#forge-standards" class="sidenav-link">Forge Standards</a>
 
-  <button class="sidenav-toggle" data-target="snav-planning" data-href="#planning-sequencing">Planning &amp; Story Sequencing <span class="snav-chevron">▾</span></button>
-  <div class="snav-group" id="snav-planning">
-    <a href="#dependency-orchestrator" class="sidenav-link sidenav-sub"><code>/dependency-orchestrator</code></a>
-    <a href="#arch-tests" class="sidenav-link sidenav-sub"><code>/arch-tests-plan</code></a>
+  <button class="sidenav-toggle" data-target="snav-build" data-href="#plan-build">Steps 1–4: Plan &amp; Build <span class="snav-chevron">▾</span></button>
+  <div class="snav-group" id="snav-build">
+    <a href="#clarify" class="sidenav-link sidenav-sub">1 · Clarify</a>
+    <a href="#specify" class="sidenav-link sidenav-sub">2 · Specify</a>
+    <a href="#slice" class="sidenav-link sidenav-sub">3 · Slice</a>
+    <a href="#implement" class="sidenav-link sidenav-sub">4 · Implement</a>
   </div>
 
-  <button class="sidenav-toggle" data-target="snav-compliance" data-href="#compliance-quality">Compliance &amp; Issue Quality <span class="snav-chevron">▾</span></button>
-  <div class="snav-group" id="snav-compliance">
-    <a href="#spec-compliance" class="sidenav-link sidenav-sub"><code>/spec-compliance</code></a>
-    <a href="#issue-verification" class="sidenav-link sidenav-sub"><code>/issue-verification</code></a>
+  <button class="sidenav-toggle" data-target="snav-verify" data-href="#verify-section">Step 5: Verify <span class="snav-chevron">▾</span></button>
+  <div class="snav-group" id="snav-verify">
+    <a href="#verify" class="sidenav-link sidenav-sub">5 · Verify</a>
+    <a href="#im8-review" class="sidenav-link sidenav-sub"><code>/im8-review</code></a>
+    <a href="#thermo-nuclear-review" class="sidenav-link sidenav-sub"><code>/thermo-nuclear-review</code></a>
+    <a href="#e2e" class="sidenav-link sidenav-sub"><code>/e2e</code></a>
   </div>
 
-  <button class="sidenav-toggle" data-target="snav-impl" data-href="#implementation-loop">Implementation Loop <span class="snav-chevron">▾</span></button>
-  <div class="snav-group" id="snav-impl">
-    <a href="#do-work" class="sidenav-link sidenav-sub"><code>/do-work</code></a>
-    <a href="#customise-do-work" class="sidenav-link sidenav-sub">Customising <code>/do-work</code></a>
-  </div>
-
-  <button class="sidenav-toggle" data-target="snav-arch" data-href="#arch-linting">Architecture Linting <span class="snav-chevron">▾</span></button>
-  <div class="snav-group" id="snav-arch">
-    <a href="#arch-tests-feature" class="sidenav-link sidenav-sub"><code>/arch-tests-gen-feature</code></a>
-  </div>
-
-  <button class="sidenav-toggle" data-target="snav-grill" data-href="#grilling-gates">Grilling Before Gates <span class="snav-chevron">▾</span></button>
-  <div class="snav-group" id="snav-grill">
-    <a href="#grill-me" class="sidenav-link sidenav-sub"><code>/grill-me</code></a>
+  <button class="sidenav-toggle" data-target="snav-ship" data-href="#ship-improve">Steps 6–7: Ship &amp; Improve <span class="snav-chevron">▾</span></button>
+  <div class="snav-group" id="snav-ship">
+    <a href="#pr-release" class="sidenav-link sidenav-sub">6 · PR &amp; release</a>
+    <a href="#retro" class="sidenav-link sidenav-sub">7 · Retro &amp; improve</a>
   </div>
 
   <a href="#quiz" class="sidenav-link">Knowledge Check</a>
@@ -951,104 +701,77 @@
   <!-- Hero -->
   <div class="lesson-hero">
     <p class="lesson-label">Lesson 1 of 2 — Forge Agentic Dev Workflow <span class="chip chip-pass">✦ Hands on</span></p>
-    <h1>What Was Built on Top of Matt Pocock</h1>
-    <p class="lead">Matt Pocock's workflow covers the full idea-to-ship cycle but does not sequence stories in dependency order, enforce architectural boundaries in code, apply government compliance policies, or verify that tickets are well-specified before implementation begins. Forge adds each of these checks at the step in the workflow where it belongs.</p>
+    <h1>Forge: Matt Pocock's Workflow, Built on Your Standards</h1>
+    <p class="lead">Forge uses Matt Pocock's seven-step AI workflow and gives the agent your organisation's standards as context throughout. Forge Standards, from the App-Standards repo, carry your patterns into every step. Step 5, Verify, is the one interchangeable stage. By default it runs <code>/code-review</code>, supported by the Forge Verification skills for compliance, code quality and end-to-end behaviour. Teams that have their own verification workflow can swap it in there.</p>
     <div style="margin-top: 16px; padding: 14px 18px; background: var(--border-light); border-radius: var(--radius); border-left: 3px solid var(--orange);">
       <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange); margin-bottom: 10px;">By the end of this lesson you will know:</div>
       <ul style="padding-left: 16px; display: flex; flex-direction: column; gap: 6px; margin: 0;">
-        <li style="font-size: 0.875rem; color: var(--text-muted);">How to sequence stories in dependency order using <code>/dependency-orchestrator</code></li>
-        <li style="font-size: 0.875rem; color: var(--text-muted);">How to enforce architectural boundaries and apply compliance policies using <code>/arch-tests-plan</code> and <code>/spec-compliance</code></li>
-        <li style="font-size: 0.875rem; color: var(--text-muted);">How to verify ticket quality using <code>/issue-verification</code> before implementation begins</li>
-        <li style="font-size: 0.875rem; color: var(--text-muted);">How to execute the self-steering developer loop using <code>/do-work</code></li>
+        <li style="font-size: 0.875rem; color: var(--text-muted);">How Forge Standards, Matt Pocock's seven-step workflow and the Forge Verification skills fit together</li>
+        <li style="font-size: 0.875rem; color: var(--text-muted);">How to point the agent at the right App-Standards for each step</li>
+        <li style="font-size: 0.875rem; color: var(--text-muted);">How to run each step, from <code>/grill-with-docs</code> to <code>/retro</code></li>
+        <li style="font-size: 0.875rem; color: var(--text-muted);">How to verify a change with <code>/im8-review</code>, <code>/thermo-nuclear-review</code> and <code>/e2e</code> before it ships, and what to keep if your team swaps in its own verification</li>
+        <li style="font-size: 0.875rem; color: var(--text-muted);">Where a human approves: QA and acceptance at Verify, and the release at PR</li>
       </ul>
     </div>
   </div>
 
   <div class="callout blue">
     <div class="callout-title">Pre-requisite setup for this hands-on lesson</div>
-    <p>To internalise the workflow, you can run through each skill hands-on in your own repository. Install the <a href="https://github.com/SGTechStack/ai-coding-workflow-d2" target="_blank">Forge skills</a> on top of your existing Matt Pocock setup before starting:</p>
+    <p>You can run each step hands-on in your own repository. On top of the Matt Pocock skills from <a href="index.html">Prerequisites</a>, install the <a href="https://github.com/SGTechStack/ai-coding-workflow-d2" target="_blank">Forge skills</a> and clone App-Standards into your project root:</p>
     <div class="emr-example" style="margin-top:10px">
       <div class="emr-example-label">Terminal</div>
-      <pre><code># Install Forge skills
+      <pre><code># Install Forge skills (includes the Forge Verification skills)
 npx skills add https://github.com/SGTechStack/ai-coding-workflow-d2 --all
 
-# Clone the AppStandards repository
+# Clone the AppStandards repository into your project root
 git clone https://github.com/SGTechStack/App-Standards</code></pre>
     </div>
-    <p style="margin-top:8px; font-size: 0.8rem;"><em>Note: The <a href="https://github.com/SGTechStack/App-Standards" target="_blank">AppStandards</a> repository contains the standard patterns/design decisions, implementation recipes, and grilling questions that the agent references to ensure code is generated according to organisational conventions.</em></p>
+    <p style="margin-top:8px; font-size: 0.8rem;"><em>Note: The <a href="https://github.com/SGTechStack/App-Standards" target="_blank">AppStandards</a> repository contains the standard patterns/design decisions, implementation recipes, and grilling questions that the agent references to ensure code is generated according to organisational conventions. Add <code>App-Standards/</code> to your <code>.gitignore</code> so the clone isn't committed with your code.</em></p>
   </div>
   <h2 id="workflow-overview">Forge Agentic Dev Workflow</h2>
 
   <div class="step-card">
     <div class="step-header">
       <div>
-        <div class="step-title">The 5-phase workflow</div>
-        <div class="step-subtitle">End-to-end view of all 5 phases, workflow skills, and HITL gates</div>
+        <div class="step-title">The Forge workflow at a glance</div>
+        <div class="step-subtitle">Forge Standards, Matt Pocock's seven-step workflow, and an interchangeable Verify stage</div>
       </div>
     </div>
     <div class="step-body">
-      <div class="video-wrap">
-        <video controls style="width: 100%; border-radius: var(--radius); border: 1px solid var(--border); display: block; background: #111827;">
-          <source src="videos/5-phase-workflow.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <div class="video-caption">
-          <span class="video-caption-title">Overview: The Forge Agentic Dev Workflow</span>
-          <span class="video-duration">~ 4–5 min</span>
-        </div>
-      </div>
+      <a href="images/forge-workflow-v1.png" target="_blank" style="display:block;margin-bottom:20px;" title="Open the full-size workflow diagram">
+        <img src="images/forge-workflow-v1.png" alt="Forge Workflow V1.0 diagram: Forge Standards across the top, Matt Pocock's seven-step AI workflow in the middle, and Forge Verification skills along the bottom supporting step 5, Verify" style="width:100%;border-radius:10px;border:1px solid #E2E8F0;box-shadow:0 4px 16px rgba(0,0,0,0.08);transition:box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.15)'" onmouseout="this.style.boxShadow='0 4px 16px rgba(0,0,0,0.08)'">
+        <p style="text-align:center;font-size:12px;color:#64748B;margin:6px 0 0;">Click to open the full-size diagram</p>
+      </a>
 
-      <details class="step-details">
-        <summary>Video Recap</summary>
+      <p>The workflow has three parts:</p>
+      <table>
+        <thead><tr><th style="width:170px">Part</th><th>What it is</th><th>What it gives you</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Forge Standards</strong></td>
+            <td>The App-Standards repo: MCC (SSO, MCNS, MPDS, SFS), Logging and Reporting</td>
+            <td>Context for every step, so the agent plans, specifies and builds against your organisation's patterns</td>
+          </tr>
+          <tr>
+            <td><strong>The AI workflow</strong></td>
+            <td>Matt Pocock's seven steps: Clarify, Specify, Slice, Implement, Verify, PR &amp; release, Retro &amp; improve</td>
+            <td>The path from an idea to a shipped change</td>
+          </tr>
+          <tr>
+            <td><strong>Step 5, Verify</strong> <span class="chip chip-plus">Interchangeable</span></td>
+            <td><code>/code-review</code> by default, supported by the Forge Verification skills: <code>/im8-review</code>, <code>/thermo-nuclear-review</code> and <code>/e2e</code></td>
+            <td>Standards, spec, compliance, code quality and end-to-end checks before a change ships. Teams can swap in their own verification workflow.</td>
+          </tr>
+        </tbody>
+      </table>
 
-        <a href="images/forge-workflow.html" target="_blank" style="display:block;margin-bottom:20px;" title="Open full workflow diagram">
-          <img src="images/forge-workflow-preview.png" alt="Forge enhanced workflow diagram showing all 5 phases with skills, HITL gates, and the do-work self-steering loop" style="width:100%;border-radius:10px;border:1px solid #E2E8F0;box-shadow:0 4px 16px rgba(0,0,0,0.08);transition:box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.15)'" onmouseout="this.style.boxShadow='0 4px 16px rgba(0,0,0,0.08)'">
-          <p style="text-align:center;font-size:12px;color:#64748B;margin:6px 0 0;">Click to open the full interactive diagram</p>
-        </a>
-
-<p style="margin-bottom: 20px; font-size: 0.95rem;">Forge is a suite of custom AI skills built on top of Matt Pocock's foundational five-phase workflow (Architecture, Specification, Decomposition, Implementation, and Closeout). While the baseline workflow is strong, applying it to a government enterprise environment exposes <strong>four critical gaps</strong> that Forge fills:</p>
-
-        <h3 style="margin:24px 0 14px;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);">How Forge fills the gaps</h3>
-        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:8px;">
-
-          <div>
-            <div style="margin-bottom:4px;"><strong>Gap 1: No build sequencing</strong> ➔ <code>/dependency-orchestrator</code> <span class="chip chip-plus">[+]</span></div>
-            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Without sequencing, teams guess what to build first. In Phase 1 (Architecture), Forge maps out dependencies across your stories to generate a PM delivery report (estimates &amp; critical path) and a developer wave plan before any code is written.</p>
-          </div>
-
-          <div>
-            <div style="margin-bottom:4px;"><strong>Gap 2: Architectural drift</strong> ➔ <code>/arch-tests-plan</code> &amp; <code>/arch-tests-gen</code> <span class="chip chip-plus">[+]</span></div>
-            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Nothing stops code from drifting between layers. Forge converts your architectural boundaries into automated, build-failing tests. If a developer violates a rule, the build fails immediately rather than waiting for a code review.</p>
-          </div>
-
-          <div>
-            <div style="margin-bottom:4px;"><strong>Gap 3: Missing compliance checks</strong> ➔ <code>/spec-compliance</code> <span class="chip chip-plus">[+]</span></div>
-            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Catching a security violation during the specification phase is a simple document edit; catching it later causes massive rework. In Phase 2, Forge automatically audits the TRD against policies like IM8 and ARC before the <strong>TRD Sign-off</strong> gate.</p>
-          </div>
-
-          <div>
-            <div style="margin-bottom:4px;"><strong>Gap 4: Vague ticket instructions</strong> ➔ <code>/issue-verification</code> <span class="chip chip-plus">[+]</span></div>
-            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">An agent stalls on vague tickets. In Phase 3, Forge verifies that every ticket covers all layers, is demoable, and has unambiguous criteria before publishing them to the tracker and advancing to the <strong>Ticket Sign-off</strong> gate.</p>
-          </div>
-          
-          <div style="margin-top: 8px;">
-            <div style="margin-bottom:4px;"><strong>Bonus: The Self-Steering Loop</strong> ➔ <code>/do-work</code> <span class="chip chip-plus">[+]</span></div>
-            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">The baseline implement skill runs in a single pass. In Phase 4, Forge wraps implementation in a self-steering engine: build (TDD) ➔ AI code review ➔ automated quality gates. If any check fails, the engine instantly triggers a fix-and-retry loop until every gate is green.</p>
-          </div>
-
-          <div style="margin-top: 8px;">
-            <div style="margin-bottom:4px;"><strong>Phase 5 Closeout</strong> ➔ <code>/arch-tests-gen-feature</code> <span class="chip chip-plus">[+]</span></div>
-            <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Takes the placeholder architecture rules generated by the arch-tests-plan skill in Phase 1 and fills them in with the real package names from the newly built feature, converting theoretical boundaries into automated tests.</p>
-          </div>
-
-        </div>
-
-      </details>
+      <p>Forge Standards and the other six steps stay the same for every team. Step 5, Verify, is the only interchangeable stage. If your team has its own verification workflow, swap it in at step 5.</p>
+      <p>A human approves at two points: QA and acceptance at step 5, Verify, and the release at step 6, PR &amp; release. Keep both approvals even if you swap in your own verification.</p>
     </div>
   </div>
 
   <div style="margin: 44px 0 24px; padding-top: 24px; border-top: 1px dashed var(--border);">
-    <p class="lead" style="margin: 0; color: var(--text);">The sections below walk through each Forge skill in workflow order — what gap it fills, what it produces, and how it connects to the next step. Each section maps to a phase in the diagram above.</p>
+    <p class="lead" style="margin: 0; color: var(--text);">The sections below follow the diagram: Forge Standards first, then each of the seven steps in order. Step 5 also covers the three Forge Verification skills.</p>
   </div>
 
   <div class="callout blue" style="margin-bottom:24px">
@@ -1073,277 +796,390 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
     </table>
   </div>
 
-  <h2 id="planning-sequencing">Planning &amp; Story Sequencing</h2>
+  <h2 id="forge-standards">Forge Standards</h2>
 
-  <div class="step-card" id="dependency-orchestrator">
+  <div class="step-card" id="app-standards">
+    <div class="step-header">
+      <div class="step-num">S</div>
+      <div>
+        <div class="step-title">App-Standards <span class="chip chip-plus">Forge</span></div>
+        <div class="step-subtitle">Your organisation's patterns, recipes and questions, as context for every step</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p>Forge Standards come straight from the App-Standards repo. Each standard has three kinds of file:</p>
+      <ul>
+        <li><strong>Standards:</strong> the design decisions and rules to follow.</li>
+        <li><strong>Recipes:</strong> step-by-step implementations of those rules.</li>
+        <li><strong>Questions:</strong> what to settle with your team before you build. The agent asks these during step 1, Clarify.</li>
+      </ul>
+
+      <table>
+        <thead><tr><th style="width:130px">Standard</th><th>Covers</th><th>Folder</th></tr></thead>
+        <tbody>
+          <tr><td><strong>MCC · SSO</strong></td><td>SSO login with OAuth2/OIDC, including the MCC provider hint</td><td><code>Appfw-User-Standards/User_SSO</code></td></tr>
+          <tr><td><strong>MCC · MCNS</strong></td><td>SMS and email notifications, single sends and batch retry</td><td><code>Appfw-Mcc-Standards/Appfw-Mcns-Standards</code></td></tr>
+          <tr><td><strong>MCC · MPDS</strong></td><td>Personnel data retrieval</td><td><code>Appfw-Mcc-Standards/Appfw-Mpds-Standards</code></td></tr>
+          <tr><td><strong>MCC · SFS</strong></td><td>File upload and virus scanning, then retain-for-download or ingest-and-delete</td><td><code>Appfw-File-Standards/mcc</code></td></tr>
+          <tr><td><strong>Logging</strong></td><td>What to log, log levels, the log schema, masking sensitive data and trace correlation</td><td><code>Appfw-Logging-Standards</code></td></tr>
+          <tr><td><strong>Reporting</strong></td><td>Fixed-schema and programmatic (dynamic-column) reports</td><td><code>Appfw-Report-Standards</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>How the agent finds the right standard</h3>
+      <p>Start from <code>App-Standards/index.md</code>, which lists every standard. Each standard's own <code>index.md</code> lists features by keyword and gives a <strong>build order</strong>: the folders to read, in sequence. For example, MCNS batch retry reads Shared Auth first, then MCNS Core, then MCNS Batch.</p>
+      <p>Add one navigation pointer to your project's <code>AGENTS.md</code> (or <code>CLAUDE.md</code>) so the agent finds the standards at every step:</p>
+      <div class="emr-example">
+        <div class="emr-example-label">AGENTS.md</div>
+        <pre><code>## Standards
+
+Organisational standards live in `App-Standards/`. Start at `App-Standards/index.md`,
+find the standard that matches the feature, and read its folders in the build order listed.</code></pre>
+      </div>
+      <p>Each step card below says how that step uses the standards.</p>
+    </div>
+  </div>
+
+
+  <h2 id="plan-build">Steps 1–4: Plan &amp; Build</h2>
+
+  <div class="step-card" id="clarify">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Clarify: <code>/grill-with-docs</code> <span class="chip chip-mp">Matt Pocock</span></div>
+        <div class="step-subtitle">Settle what to build, and why, before anything is written down</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p><code>/grill-with-docs</code> runs a relentless interview about your plan. It combines two skills, grilling and domain modelling. It challenges each decision, and records what you agree as ADRs and glossary entries as you go.</p>
+      <p>Two skills help when the interview raises a question it can't settle:</p>
+      <ul>
+        <li><code>/research</code> answers a question from high-trust primary sources, such as an API's documented behaviour, and saves the findings as a Markdown file in the repo.</li>
+        <li><code>/prototype</code> builds a throwaway version to answer a design question, such as whether a state model or a UI feels right.</li>
+      </ul>
+
+      <div class="output-block">
+        <div class="output-block-label">At this step</div>
+        <div class="output-block-body">
+          <div class="output-row"><span class="label">You get</span><span class="value">Agreed decisions, recorded as ADRs and glossary entries</span></div>
+          <div class="output-row"><span class="label">Forge Standards</span><span class="value">Use the questions file for each standard the story touches, so the interview covers what your organisation needs settled</span></div>
+        </div>
+      </div>
+
+      <div class="emr-example">
+        <div class="emr-example-label">Try it: Triage story</div>
+        <pre><code>/grill-with-docs Triage: as a nurse, I want to record vital signs and assign a TOCC
+risk flag so the Emergency Department can prioritise treatment. Use the questions in
+App-Standards/Appfw-Logging-Standards to settle the audit logging.</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-card" id="specify">
     <div class="step-header">
       <div class="step-num">2</div>
       <div>
-        <div class="step-title"><code>/dependency-orchestrator</code> <span class="chip chip-plus">[+]</span></div>
-        <div class="step-subtitle">Story sequencing — builds a delivery wave plan before any code is written</div>
+        <div class="step-title">Specify: <code>/to-spec</code> <span class="chip chip-mp">Matt Pocock</span></div>
+        <div class="step-subtitle">Capture the agreed outcome and scope</div>
       </div>
     </div>
     <div class="step-body">
-      <div class="video-wrap">
-        <video controls style="width: 100%; border-radius: var(--radius); border: 1px solid var(--border); display: block; background: #111827;">
-          <source src="videos/dependency-orchestrator.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <div class="video-caption">
-          <span class="video-caption-title">/dependency-orchestrator — Story Sequencing &amp; Wave Planning</span>
+      <p><code>/to-spec</code> turns the conversation so far into a spec and publishes it to your issue tracker. It doesn't interview you again: it writes up what you agreed in step 1. It checks one thing with you first, the <strong>test seams</strong>: the points where the feature will be tested. It prefers existing seams and as few as possible.</p>
+      <p>The spec covers the problem, the solution, a full list of user stories, the implementation decisions and the testing decisions. It leaves out file paths and code, which go out of date quickly.</p>
+
+      <div class="output-block">
+        <div class="output-block-label">At this step</div>
+        <div class="output-block-body">
+          <div class="output-row"><span class="label">You get</span><span class="value">A spec on your issue tracker, labelled <code>ready-for-agent</code></span></div>
+          <div class="output-row"><span class="label">Forge Standards</span><span class="value">Name the standards the spec follows in its implementation decisions, for example "audit logging per Appfw-Logging-Standards"</span></div>
         </div>
       </div>
-      <details class="step-details"><summary>Video Recap</summary>
-      <p style="margin-bottom: 0px; font-size: 0.95rem;"><em>Video coming soon.</em> Forge maps out dependencies across your stories to generate a PM delivery report (estimates &amp; critical path) and a developer wave plan before any code is written.</p>
-      </details>
+
+      <div class="emr-example">
+        <div class="emr-example-label">Try it: after the Triage interview</div>
+        <pre><code>/to-spec</code></pre>
+      </div>
     </div>
   </div>
 
-  <div class="step-card" id="arch-tests">
+  <div class="step-card" id="slice">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Slice: <code>/to-tickets</code> <span class="chip chip-mp">Matt Pocock</span></div>
+        <div class="step-subtitle">Vertical tickets with explicit dependencies</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p><code>/to-tickets</code> breaks the spec into tracer-bullet tickets. Each ticket is a <strong>vertical slice</strong>: a narrow but complete path through every layer (schema, API, UI and tests). Each slice can be demoed or verified on its own, and is small enough to build in one fresh context window.</p>
+      <p>Each ticket also lists its <strong>blocking edges</strong>: the tickets that must finish before it can start. A ticket with no blockers can start straight away. Before publishing, the skill shows you the breakdown and asks whether the granularity and the dependencies are right. It keeps revising until you approve.</p>
+
+      <div class="output-block">
+        <div class="output-block-label">At this step</div>
+        <div class="output-block-body">
+          <div class="output-row"><span class="label">You get</span><span class="value">Approved tickets on your tracker, each listing the tickets that block it</span></div>
+          <div class="output-row"><span class="label">Forge Standards</span><span class="value">Ask for each ticket to name the standards its slice touches, so the agent that builds it reads the right recipes</span></div>
+        </div>
+      </div>
+
+      <div class="emr-example">
+        <div class="emr-example-label">Try it: slice the Triage spec</div>
+        <pre><code>/to-tickets #12 (name the App-Standards each ticket touches)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-card" id="implement">
     <div class="step-header">
       <div class="step-num">4</div>
       <div>
-        <div class="step-title"><code>/arch-tests-plan</code> + <code>/arch-tests-gen</code> <span class="chip chip-plus">[+]</span></div>
-        <div class="step-subtitle">Architecture boundary enforcement — turns ADRs into build-failing tests</div>
+        <div class="step-title">Implement: <code>/implement-spec</code> or <code>/implement</code> <span class="chip chip-mp">Matt Pocock</span></div>
+        <div class="step-subtitle">The whole spec in parallel, or one scoped piece of work with <code>/tdd</code></div>
       </div>
     </div>
     <div class="step-body">
-      <div class="video-wrap">
-        <video controls style="width: 100%; border-radius: var(--radius); border: 1px solid var(--border); display: block; background: #111827;">
-          <source src="videos/arch-tests-plan.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <div class="video-caption">
-          <span class="video-caption-title">/arch-tests-plan &amp; /arch-tests-gen — Architecture Boundary Tests</span>
+      <p>Pick the skill that matches the size of the work:</p>
+      <table>
+        <thead><tr><th style="width:140px">Skill</th><th style="width:150px">Use it for</th><th>How it works</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>/implement-spec</code></td>
+            <td>The whole spec</td>
+            <td>Treats the tickets as a task graph. Subagents build every ready ticket in parallel, each in its own worktree using <code>/tdd</code>, and merge into one integration branch. New tickets start as their blockers finish. It ends with <code>/code-review</code> and fixes what that finds.</td>
+          </tr>
+          <tr>
+            <td><code>/implement</code></td>
+            <td>One ticket or a scoped piece of work</td>
+            <td>Builds test-first with <code>/tdd</code> at the seams you agreed, and runs the typecheck and tests as it goes. It ends with <code>/code-review</code>, then commits to the current branch.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="output-block">
+        <div class="output-block-label">At this step</div>
+        <div class="output-block-body">
+          <div class="output-row"><span class="label">You get</span><span class="value">Committed, tested code on an integration branch (<code>/implement-spec</code>) or the current branch (<code>/implement</code>)</span></div>
+          <div class="output-row"><span class="label">Forge Standards</span><span class="value">The recipes: step-by-step implementations of each standard, for example masking sensitive data in logs</span></div>
         </div>
       </div>
-      <details class="step-details"><summary>Video Recap</summary>
-      <p style="margin-bottom: 0px; font-size: 0.95rem;"><em>Video coming soon.</em> Forge converts your architectural boundaries into automated, build-failing tests. If a developer violates a rule, the build fails immediately rather than waiting for a code review.</p>
-      </details>
+
+      <div class="emr-example">
+        <div class="emr-example-label">Try it: build Triage</div>
+        <pre><code># The whole spec, in parallel
+/implement-spec #12
+
+# One ticket
+/implement #14</code></pre>
+      </div>
     </div>
   </div>
 
 
-  <h2 id="compliance-quality">Compliance &amp; Issue Quality</h2>
+  <h2 id="verify-section">Step 5: Verify</h2>
 
-  <div class="step-card" id="spec-compliance">
+  <div class="step-card" id="verify" style="border-color:var(--accent-orange-border)">
+    <div class="step-header" style="background:var(--accent-orange-bg);border-color:var(--accent-orange-border)">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-title">Verify: <code>/code-review</code> <span class="chip chip-mp">Matt Pocock</span> <span class="chip chip-plus">Interchangeable</span></div>
+        <div class="step-subtitle">Standards and spec checks, then human QA and acceptance</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="callout" style="margin-top:0">
+        <div class="callout-title">The interchangeable stage</div>
+        <p>This card and the three below describe Forge's default verification. If your team has its own verification workflow, swap it in here. The other six steps and Forge Standards stay the same. Keep the human QA and acceptance check whichever verification you use.</p>
+      </div>
+
+      <p><code>/code-review</code> reviews the diff since a fixed point you give it, such as <code>main</code>. It reviews along two axes, each in its own subagent, and reports the results side by side:</p>
+      <ul>
+        <li><strong>Standards:</strong> does the code follow the repo's documented coding standards? It always reads <code>CODING_STANDARDS.md</code> or <code>CONTRIBUTING.md</code> when they exist. It also applies a baseline of code smells, such as Duplicated Code and Feature Envy, even when the repo documents nothing.</li>
+        <li><strong>Spec:</strong> does the code do what the spec or ticket asked for?</li>
+      </ul>
+      <p>The three Forge Verification skills below add what <code>/code-review</code> doesn't cover: IM8 compliance, a strict maintainability review, and end-to-end evidence in a browser.</p>
+      <p><strong>Then a human checks the result.</strong> The agents' reviews don't replace QA. A person tests the change and accepts it against its acceptance criteria before it goes to a PR.</p>
+
+      <div class="output-block">
+        <div class="output-block-label">At this step</div>
+        <div class="output-block-body">
+          <div class="output-row"><span class="label">You get</span><span class="value">Standards and spec findings, plus the reports from the Forge Verification skills</span></div>
+          <div class="output-row"><span class="label">Forge Standards</span><span class="value">Add a pointer to App-Standards in <code>CODING_STANDARDS.md</code>, so the Standards axis checks the code against them</span></div>
+          <div class="output-row"><span class="label">Human</span><span class="value">QA and acceptance</span></div>
+        </div>
+      </div>
+
+      <div class="emr-example">
+        <div class="emr-example-label">Try it: review the Triage branch</div>
+        <pre><code>/code-review main</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-card" id="im8-review">
+    <div class="step-header">
+      <div class="step-num">↳</div>
+      <div>
+        <div class="step-title"><code>/im8-review</code> <span class="chip chip-plus">Forge Verification</span></div>
+        <div class="step-subtitle">Compliance: checks against the IM8 Application Technical Controls</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p><code>/im8-review</code> checks a React (TypeScript) and Spring Boot codebase against the IM8 Application Technical Controls. It runs the automated checks for each control, marks the control PASS, FAIL, WARN or N/A, and flags the items a person must review by hand.</p>
+      <ul>
+        <li><strong>Applicability first.</strong> If a control doesn't apply, such as a GenAI control for an app with no GenAI features, the control is marked N/A and its checks are skipped.</li>
+        <li><strong>Severity follows risk.</strong> Each finding's severity comes from the control's IM8 risk level and your system's classification (Low Risk or Medium Risk).</li>
+        <li><strong>Evidence comes from your code.</strong> "The framework probably handles it" is a WARN, not a PASS, unless the framework module is both imported and configured in your app.</li>
+        <li><strong>Deployment decisions must be recorded.</strong> A check that depends on a decision, such as "the app runs as a single instance", passes only when an accepted ADR in <code>docs/adr/</code> or a user decision in <code>docs/agents/reviewer-decisions.md</code> records it.</li>
+      </ul>
+
+      <div class="output-block">
+        <div class="output-block-label">At this step</div>
+        <div class="output-block-body">
+          <div class="output-row"><span class="label">You get</span><span class="value">One compliance report for backend and frontend: a summary table, findings with file paths and line numbers, and the manual review items</span></div>
+        </div>
+      </div>
+
+      <div class="emr-example">
+        <div class="emr-example-label">Try it</div>
+        <pre><code>/im8-review</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-card" id="thermo-nuclear-review">
+    <div class="step-header">
+      <div class="step-num">↳</div>
+      <div>
+        <div class="step-title"><code>/thermo-nuclear-review</code> <span class="chip chip-plus">Forge Verification</span></div>
+        <div class="step-subtitle">Code quality: an extremely strict maintainability review</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p><code>/thermo-nuclear-review</code> audits the branch's changes for abstraction quality, giant files and spaghetti growth. It looks for restructurings that keep the behaviour the same but make the code much simpler. It is deliberately ambitious: it pushes to delete complexity, not just move it around.</p>
+      <p>It treats these as blockers unless the author can justify them:</p>
+      <ul>
+        <li>A file pushed from under 1,000 lines to over 1,000 lines.</li>
+        <li>New ad-hoc conditionals that tangle an existing flow.</li>
+        <li>Feature checks scattered across shared code.</li>
+        <li>Wrappers, casts or abstractions that add indirection without making anything clearer.</li>
+        <li>Logic in the wrong layer, or a new helper that duplicates one the codebase already has.</li>
+      </ul>
+
+      <div class="output-block">
+        <div class="output-block-label">At this step</div>
+        <div class="output-block-body">
+          <div class="output-row"><span class="label">You get</span><span class="value">A small number of high-conviction findings, structural problems first, rather than a long list of cosmetic notes</span></div>
+        </div>
+      </div>
+
+      <div class="emr-example">
+        <div class="emr-example-label">Try it</div>
+        <pre><code>/thermo-nuclear-review</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-card" id="e2e">
+    <div class="step-header">
+      <div class="step-num">↳</div>
+      <div>
+        <div class="step-title"><code>/e2e</code> <span class="chip chip-plus">Forge Verification</span></div>
+        <div class="step-subtitle">End-to-end behaviour: Playwright evidence for each user story</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p><code>/e2e</code> builds trustworthy Playwright end-to-end evidence, one documented user story at a time.</p>
+      <ul>
+        <li><strong>First run:</strong> sets up the foundation, with <code>e2e/tests/</code>, <code>e2e/fixtures/</code> and <code>e2e/scripts/</code>, and <code>artifacts/e2e/</code> for the evidence. It needs Playwright MCP connected.</li>
+        <li><strong>Each run after that:</strong> recommends the next uncovered user story, lists its acceptance criteria and waits for you to confirm. Fresh subagents then discover, write and run the tests for that one story.</li>
+        <li><strong>What counts as covered:</strong> raw results, a final verifier pass and a <code>handoff.md</code>. A green summary or a rendered report on its own isn't trusted.</li>
+        <li><strong>Stability:</strong> <code>/e2e stability</code> re-runs a finished campaign to check its tests are stable.</li>
+      </ul>
+
+      <div class="output-block">
+        <div class="output-block-label">At this step</div>
+        <div class="output-block-body">
+          <div class="output-row"><span class="label">You get</span><span class="value">An Allure report with evidence for each acceptance criterion, which opens from disk without a server</span></div>
+        </div>
+      </div>
+
+      <div class="emr-example">
+        <div class="emr-example-label">Try it</div>
+        <pre><code># Cover the next user story
+/e2e
+
+# Re-run a finished campaign to check stability
+/e2e stability</code></pre>
+      </div>
+    </div>
+  </div>
+
+
+  <h2 id="ship-improve">Steps 6–7: Ship &amp; Improve</h2>
+
+  <div class="step-card" id="pr-release">
+    <div class="step-header">
+      <div class="step-num">6</div>
+      <div>
+        <div class="step-title">PR and release: <code>/pr</code> <span class="chip chip-mp">Matt Pocock</span></div>
+        <div class="step-subtitle">Evidence and merge risk; a human approves the release</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p><code>/pr</code> writes the PR body from a fixed template, using your domain language from <code>GLOSSARY.md</code>:</p>
+      <table>
+        <thead><tr><th style="width:140px">Section</th><th>What goes in it</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Summary</strong></td><td>The smallest view that makes the point: a diagram, a diff sketch, a call tree or pseudocode</td></tr>
+          <tr><td><strong>Evidence</strong></td><td>Before and after: screenshots, output or test runs</td></tr>
+          <tr><td><strong>Merge Danger</strong></td><td>Whether the change is a one-way or a two-way door, and its blast radius</td></tr>
+        </tbody>
+      </table>
+      <p><strong>A human approves the release.</strong> The PR gives the reviewer the evidence and the risk. The decision to merge and release stays with a person.</p>
+
+      <div class="output-block">
+        <div class="output-block-label">At this step</div>
+        <div class="output-block-body">
+          <div class="output-row"><span class="label">You get</span><span class="value">A PR body with evidence and merge risk</span></div>
+          <div class="output-row"><span class="label">Human</span><span class="value">Approves the release</span></div>
+        </div>
+      </div>
+
+      <div class="emr-example">
+        <div class="emr-example-label">Try it</div>
+        <pre><code>/pr</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-card" id="retro">
     <div class="step-header">
       <div class="step-num">7</div>
       <div>
-        <div class="step-title"><code>/spec-compliance</code> <span class="chip chip-plus">[+]</span></div>
-        <div class="step-subtitle">Compliance audit gate — catch policy flaws before they become code</div>
+        <div class="step-title">Retro and improve: <code>/retro</code> <span class="chip chip-mp">Matt Pocock</span></div>
+        <div class="step-subtitle">Improve the agent's tools and automated checks for the next change</div>
       </div>
     </div>
     <div class="step-body">
-      <div class="video-wrap">
-        <div class="video-placeholder">
-          <div class="video-placeholder-inner">
-            <div class="video-play-btn">▶</div>
-            <div class="video-placeholder-label">Video coming soon</div>
-          </div>
-        </div>
-        <div class="video-caption">
-          <span class="video-caption-title">/spec-compliance — Catching Policy Flaws Before They Become Code</span>
-          <span class="video-duration">~ 3–6 min</span>
-        </div>
+      <p><code>/retro</code> reviews a coding session (the current one by default) and suggests changes to the agent's <strong>environment</strong>, so the next run goes better. It doesn't change the code you shipped. It looks for:</p>
+      <ul>
+        <li><strong>Navigation:</strong> files the agent struggled to find, which a navigation pointer would fix.</li>
+        <li><strong>Automated checks:</strong> lint, type or test checks that would have caught a mistake.</li>
+        <li><strong>Coding standards:</strong> rules the reviewer agent should add, clarify or drop.</li>
+        <li><strong>Steering files:</strong> instructions in <code>AGENTS.md</code> that belong in coding standards or checks, or that change nothing.</li>
+        <li><strong>Tool economy and information access:</strong> expensive tool calls, and information the agent needed but couldn't reach.</li>
+      </ul>
+      <p>It presents the suggestions in order of severity, and you choose which to adopt.</p>
+
+      <div class="callout green">
+        <div class="callout-title">Next cycle</div>
+        <p>What you learn in the retro shapes the next change, which starts again at step 1, Clarify.</p>
       </div>
-      <details class="step-details"><summary>Video Recap</summary>
-      <p style="margin-bottom: 0px; font-size: 0.95rem;"><em>Video coming soon.</em> Forge automatically audits the TRD against policies like IM8 and ARC before the TRD Sign-off gate. Catching a security violation here is a simple document edit; catching it later causes massive rework.</p>
-      </details>
-    </div>
-  </div>
 
-  <div class="step-card" id="issue-verification">
-    <div class="step-header">
-      <div class="step-num">9</div>
-      <div>
-        <div class="step-title"><code>/issue-verification</code> <span class="chip chip-plus">[+]</span></div>
-        <div class="step-subtitle">Issue quality gate — no agent picks up a vague ticket</div>
-      </div>
-    </div>
-    <div class="step-body">
-      <div class="video-wrap">
-        <div class="video-placeholder">
-          <div class="video-placeholder-inner">
-            <div class="video-play-btn">▶</div>
-            <div class="video-placeholder-label">Video coming soon</div>
-          </div>
-        </div>
-        <div class="video-caption">
-          <span class="video-caption-title">/issue-verification — The Issue Quality Gate</span>
-          <span class="video-duration">~ 3–6 min</span>
-        </div>
-      </div>
-      <details class="step-details"><summary>Video Recap</summary>
-      <p style="margin-bottom: 0px; font-size: 0.95rem;"><em>Video coming soon.</em> Forge verifies that every ticket covers all layers, is demoable, and has unambiguous criteria before publishing them to the tracker and advancing to the Ticket Sign-off gate.</p>
-      </details>
-    </div>
-  </div>
-
-
-  <h2 id="implementation-loop">Implementation Loop</h2>
-
-  <div class="step-card" id="do-work">
-    <div class="step-header">
-      <div class="step-num">11</div>
-      <div>
-        <div class="step-title"><code>/do-work</code> <span class="chip chip-plus">[+]</span></div>
-        <div class="step-subtitle">Self-steering feedback loop — Implement → Review → Validate → Mutation → Commit</div>
-      </div>
-    </div>
-    <div class="step-body">
-      <div class="video-wrap">
-        <video controls style="width: 100%; border-radius: var(--radius); border: 1px solid var(--border); display: block; background: #111827;">
-          <source src="videos/do-work.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <div class="video-caption">
-          <span class="video-caption-title">/do-work — The Self-Steering Implementation Loop</span>
-          <span class="video-duration">~ 3–4 min</span>
-        </div>
-      </div>
-      <details class="step-details"><summary>Video Recap</summary>
-      <p style="margin-bottom: 20px; font-size: 0.95rem;">Implementation alone lacks compliance, security scanning, and framework-specific standards. The <code>/do-work</code> skill wraps implementation in a self-correcting loop to guarantee every commit is secure, standardized, and fully compliant.</p>
-
-      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:8px;">
-
-        <div>
-          <div style="margin-bottom:4px;"><strong>The Five-Phase Loop</strong></div>
-          <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">The skill maps out a five-step execution plan: <strong>Implement → Review → Validate → Mutation Gate → Commit</strong>.</p>
-        </div>
-
-        <div>
-          <div style="margin-bottom:4px;"><strong>Automated Validation</strong> ➔ <code>code-reviewer</code></div>
-          <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Once the initial review clears, the Validate step launches the full <code>code-reviewer</code> skill suite in parallel. This covers builds, maintainability (e.g. duplicated logic), static analysis (e.g. React array keys), org compliance (IM8 logging gaps), and framework conventions (JUnit vs native asserts), generating a consolidated HTML report.</p>
-        </div>
-
-        <div>
-          <div style="margin-bottom:4px;"><strong>Self-Correction Mechanism</strong></div>
-          <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">The agent does not stop if blockers are found. The workflow loops those blockers directly back to the Implement phase, automatically applying corrections. It only halts for human guidance if it fails to fix the same issue twice.</p>
-        </div>
-
-        <div>
-          <div style="margin-bottom:4px;"><strong>Mutation Gate</strong></div>
-          <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Before committing, the workflow advances to the Mutation Gate, seeding small defects into the code to prove the tests actually catch them.</p>
-        </div>
-
-        <div>
-          <div style="margin-bottom:4px;"><strong>Faster Feedback for Manual Fixes</strong></div>
-          <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">If you want to iterate quickly on a failure without running the full suite, you can run individual checks directly on your current diff (e.g., <code>/code-reviewer im8</code>, <code>/code-reviewer semgrep</code>).</p>
-        </div>
-
-      </div>
-      </details>
-    </div>
-  </div>
-
-  <div class="step-card" id="customise-do-work" style="border-color:var(--accent-orange-border);background:var(--accent-orange-bg)">
-    <div class="step-header" style="background:var(--accent-orange-bg);border-color:var(--accent-orange-border)">
-      <div class="step-num">↳</div>
-      <div>
-        <div class="step-title">Customising /do-work for your stack</div>
-        <div class="step-subtitle">Calibrate the agent to your team's standards before your first sprint</div>
-      </div>
-    </div>
-    <div class="step-body">
-      <div class="video-wrap">
-        <video controls style="width: 100%; border-radius: var(--radius-lg); margin-bottom: 8px;">
-          <source src="videos/customise-do-work.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <div class="video-caption">
-          <span class="video-caption-title">Customising /do-work for Your Stack</span>
-          <span class="video-duration">~ 3–4 min</span>
-        </div>
-      </div>
-      <details class="step-details"><summary>Video Recap</summary>
-      <p style="margin-bottom: 20px; font-size: 0.95rem;">The loop ships with defaults. Before you start, calibrate the workflow to match your project's stack, compliance needs, and quality bar.</p>
-
-      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:8px;">
-
-        <div>
-          <div style="margin-bottom:4px;"><strong>1. Tailor the Quality Gates</strong> ➔ <code>code-reviewer</code></div>
-          <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">By default, <code>skills/code-reviewer/SKILL.md</code> runs every registered check. Trim this table to match your exact architecture. If you're building a purely Java backend, remove the <code>react</code> check. If it's a throwaway prototype, remove the strict <code>im8</code> compliance gate.</p>
-        </div>
-
-        <div>
-          <div style="margin-bottom:4px;"><strong>2. Enforce Build Thresholds</strong> ➔ <code>build-check</code></div>
-          <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Inside <code>skills/build-check/SKILL.md</code>, set strict quality gates such as mandating 80% instruction coverage for Java or 80% test coverage for TypeScript. The <code>build</code> check will block commits until these standards are met.</p>
-        </div>
-
-        <div>
-          <div style="margin-bottom:4px;"><strong>3. Define Coding Conventions</strong> ➔ <code>CODING_STANDARDS.md</code></div>
-          <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">The <code>code-review</code> check (powered by Matt Pocock's review skill) relies on <code>CODING_STANDARDS.md</code> at your repository root. Document your naming conventions and anti-patterns here. The agent reads this file during every run to enforce your custom rules automatically.</p>
-        </div>
-
-        <div>
-          <div style="margin-bottom:4px;"><strong>4. Configure the KB Router</strong> ➔ <code>kb-router.md</code></div>
-          <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">The KB router maps code signals to Bedrock knowledge base prefixes so <code>/do-work</code> retrieves the right docs automatically. Add entries for any internal SDK or framework not already covered (e.g., mapping <em>Singpass</em> imports to your <em>SingpassSDK</em> knowledge base).</p>
-        </div>
-        
-        <div>
-          <div style="margin-bottom:4px;"><strong>5. Optional: Husky Hooks</strong></div>
-          <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">If running the full reviewer suite slows down your local iteration loop, you can remove it from the <code>do-work</code> skill entirely and wire up your essential checks as Husky pre-commit hooks instead.</p>
-        </div>
-
-      </div>
-      </details>
-    </div>
-  </div>
-
-
-  <h2 id="arch-linting">Architecture Linting per Feature</h2>
-
-  <div class="step-card" id="arch-tests-feature">
-    <div class="step-header">
-      <div class="step-num">13</div>
-      <div>
-        <div class="step-title"><code>/arch-tests-gen-feature</code> <span class="chip chip-plus">[+]</span></div>
-        <div class="step-subtitle">Feature boundary tests — replace placeholders with real package names</div>
-      </div>
-    </div>
-    <div class="step-body">
-      <div class="video-wrap">
-        <video controls style="width: 100%; border-radius: var(--radius); border: 1px solid var(--border); display: block; background: #111827;">
-          <source src="videos/arch-tests-gen-feature.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <div class="video-caption">
-          <span class="video-caption-title">/arch-tests-gen-feature — Feature Boundary Linting</span>
-        </div>
-      </div>
-      <details class="step-details"><summary>Video Recap</summary>
-      <p style="margin-bottom: 0px; font-size: 0.95rem;"><em>Video coming soon.</em> This skill automatically replaces architecture test placeholders with the actual package names used by the generated feature, enforcing boundaries during the <code>do-work</code> loop.</p>
-      </details>
-    </div>
-  </div>
-
-
-  <h2 id="grilling-gates">Grilling Before Gates</h2>
-
-  <div class="step-card" id="grill-me">
-    <div class="step-header">
-      <div class="step-num" style="font-size:1.2rem">✋</div>
-      <div>
-        <div class="step-title"><code>/grill-me</code> <span class="chip chip-plus">[+]</span></div>
-        <div class="step-subtitle">Alignment check — surfaces hidden assumptions before each HITL gate</div>
-      </div>
-    </div>
-    <div class="step-body">
-      <p style="margin-bottom: 20px; font-size: 0.95rem;">Throughout all planning and sequencing steps, you can optionally run Matt Pocock's <strong><code>/grill-me</code></strong> command after any artefact-generating skill. This interactive session acts as a Human-in-the-Loop (HITL) checkpoint to proactively challenge assumptions and ensure perfect alignment with your intent before advancing to the next phase.</p>
-
-      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:8px;">
-
-        <div>
-          <div style="margin-bottom:4px;"><strong>HITL Gate 1: TRD Sign-off</strong></div>
-          <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Run <code>/grill-me</code> after specification generation to stress-test your Technical Requirements Document (TRD). Once you are satisfied, signing off marks the TRD as approved and clears it for decomposition into tickets.</p>
-        </div>
-
-        <div>
-          <div style="margin-bottom:4px;"><strong>HITL Gate 2: Ticket Sign-off</strong></div>
-          <p style="font-size:0.875rem;color:var(--text-muted);margin:0;line-height:1.65;">Run <code>/grill-me</code> after ticket verification to confirm the full issue set covers all edge cases and dependencies. Once approved, the tickets transition to execution-ready and implementation can begin.</p>
-        </div>
-
+      <div class="emr-example">
+        <div class="emr-example-label">Try it</div>
+        <pre><code>/retro</code></pre>
       </div>
     </div>
   </div>
@@ -1351,7 +1187,7 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
   <!-- Quiz -->
   <div class="quiz" id="quiz">
     <div class="quiz-heading-label">Knowledge check</div>
-    <h2>Check Your Understanding — 11 Questions</h2>
+    <h2>Check Your Understanding — 12 Questions</h2>
     <form id="quiz-form">
       <div class="quiz-question">
         <h3>1. What three specific components are provided by the AppStandards repository to enforce organisational conventions?</h3>
@@ -1363,101 +1199,105 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
       </div>
 
       <div class="quiz-question">
-        <h3>2. What critical planning artefact does <code>/dependency-orchestrator</code> produce before any code is written?</h3>
-        <label class="quiz-option"><input type="radio" name="q2" value="a"> A DAG-based wave plan that sequences user stories in dependency order for PM and dev teams</label>
-        <label class="quiz-option"><input type="radio" name="q2" value="b"> A compliance audit report of the TRD against IM8 and ARC governance control frameworks</label>
-        <label class="quiz-option"><input type="radio" name="q2" value="c"> A set of runnable ArchUnit boundary tests derived from the project's wayfinder ADRs</label>
-        <label class="quiz-option"><input type="radio" name="q2" value="d"> A set of vertical tracer-bullet issues decomposed from the compliance-approved TRD directly</label>
-        <div class="quiz-explanation"><strong>Why (a) is correct:</strong> <code>/dependency-orchestrator</code> builds a DAG-based wave plan — the story-sequencing layer Matt Pocock's harness has no equivalent of. Option (b) describes <code>/spec-compliance</code>, (c) describes <code>/arch-tests-gen</code>, and (d) describes <code>/to-tickets</code>.</div>
+        <h3>2. Which part of the Forge workflow can a team swap for its own?</h3>
+        <label class="quiz-option"><input type="radio" name="q2" value="a"> The Forge Standards that give the agent context at every step</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="b"> The whole seven-step workflow, for any AI workflow the team prefers</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="c"> Step 5, Verify, for the team's own verification workflow</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="d"> Step 6, PR and release, including the human release approval</label>
+        <div class="quiz-explanation"><strong>Why (c) is correct:</strong> Verify is the only interchangeable stage. Forge Standards (a) give context at every step, and the seven-step workflow (b) is Matt Pocock's, which Forge uses. The human release approval at step 6 (d) stays.</div>
       </div>
 
       <div class="quiz-question">
-        <h3>3. How does <code>/arch-tests-gen</code> prevent architectural drift from slipping through code review?</h3>
-        <label class="quiz-option"><input type="radio" name="q3" value="a"> By relying on the <code>/code-reviewer</code> agent to spot layer violations during the PR review phase</label>
-        <label class="quiz-option"><input type="radio" name="q3" value="b"> By compiling ADRs into build-failing ArchUnit and dependency-cruiser tests</label>
-        <label class="quiz-option"><input type="radio" name="q3" value="c"> By scanning the codebase with Semgrep to detect when developers bypass the service layer</label>
-        <label class="quiz-option"><input type="radio" name="q3" value="d"> By generating an HTML report of all dependency graphs for the lead architect to manually approve</label>
-        <div class="quiz-explanation"><strong>Why (b) is correct:</strong> <code>/arch-tests-gen</code> translates documented ADRs into executable boundary tests (ArchUnit/dependency-cruiser) that fail the build if violated, catching drift automatically. It does not rely on the AI reviewer catching it (a), Semgrep rules (c), or manual visual approvals of dependency graphs (d).</div>
+        <h3>3. You're building an MCNS batch-retry feature. How does the agent find which App-Standards folders to read?</h3>
+        <label class="quiz-option"><input type="radio" name="q3" value="a"> It reads every file in App-Standards before each step</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="b"> <code>/to-spec</code> downloads the matching standard from the issue tracker</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="c"> The Forge Verification skills supply the standard at step 5</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="d"> It follows <code>index.md</code> to the MCC standard, which lists the folders to read in build order</label>
+        <div class="quiz-explanation"><strong>Why (d) is correct:</strong> <code>App-Standards/index.md</code> leads to each standard's own index, which matches features by keyword and gives a build order. For MCNS batch retry that's Shared Auth, then MCNS Core, then MCNS Batch. The agent doesn't read everything (a), the tracker doesn't hold the standards (b), and the standards give context from step 1, not only at Verify (c).</div>
       </div>
 
       <div class="quiz-question">
-        <h3>4. Why does <code>/spec-compliance</code> run at Step 7 — before <code>/to-tickets</code> at Step 8?</h3>
-        <label class="quiz-option"><input type="radio" name="q4" value="a"> Because the ArchUnit tests generated in Step 4 require the compliance audit to complete first</label>
-        <label class="quiz-option"><input type="radio" name="q4" value="b"> Because <code>/to-tickets</code> cannot access the issue tracker until a compliance-approved label is set</label>
-        <label class="quiz-option"><input type="radio" name="q4" value="c"> Because fixing a compliance flaw in the document costs one edit now, whereas finding it post-implementation requires a full rework sprint</label>
-        <label class="quiz-option"><input type="radio" name="q4" value="d"> Because the mutation gate in <code>/do-work</code> depends on the compliance report being present at the start</label>
-        <div class="quiz-explanation"><strong>Why (c) is correct:</strong> A TRD flaw caught at Step 7 costs one edit; caught post-implementation it costs a rework sprint. Options (a), (b), and (d) describe dependencies between steps that don't exist — ArchUnit tests don't require the compliance report, and <code>/to-tickets</code> doesn't check labels before running.</div>
+        <h3>4. Besides the agreed plan, what does <code>/grill-with-docs</code> record during step 1, Clarify?</h3>
+        <label class="quiz-option"><input type="radio" name="q4" value="a"> ADRs and glossary entries for the decisions you agree</label>
+        <label class="quiz-option"><input type="radio" name="q4" value="b"> A spec published to the issue tracker</label>
+        <label class="quiz-option"><input type="radio" name="q4" value="c"> Vertical tickets with their blocking edges</label>
+        <label class="quiz-option"><input type="radio" name="q4" value="d"> A throwaway prototype of the UI</label>
+        <div class="quiz-explanation"><strong>Why (a) is correct:</strong> <code>/grill-with-docs</code> combines grilling with domain modelling, so it records decisions as ADRs and glossary entries as you go. The spec (b) comes from <code>/to-spec</code>, tickets (c) from <code>/to-tickets</code>, and prototypes (d) from <code>/prototype</code>.</div>
       </div>
 
       <div class="quiz-question">
-        <h3>5. Which three axes does <code>/issue-verification</code> use to vet issues, and which internal skill does it rely on?</h3>
-        <label class="quiz-option"><input type="radio" name="q5" value="a"> Correctness, completeness, and testability — using <code>/spec-compliance</code> as the internal reviewer</label>
-        <label class="quiz-option"><input type="radio" name="q5" value="b"> Verticality, coverage, and compliance — using <code>/mutation-testing</code> as the internal quality gate</label>
-        <label class="quiz-option"><input type="radio" name="q5" value="c"> Demoability, scope alignment, and code quality — using <code>/code-reviewer</code> as the internal audit</label>
-        <label class="quiz-option"><input type="radio" name="q5" value="d"> Verticality, demoability, and well-specifiedness — using <code>/fry-me</code> as the internal challenger</label>
-        <div class="quiz-explanation"><strong>Why (d) is correct:</strong> The three axes are verticality, demoability, and well-specifiedness. The internal skill is <code>/fry-me</code>. Options (a), (b), and (c) each substitute incorrect axis names or the wrong internal skill.</div>
+        <h3>5. Which of these is a well-formed <code>/to-tickets</code> ticket for the Triage story?</h3>
+        <label class="quiz-option"><input type="radio" name="q5" value="a"> "Create the database tables for every Triage field"</label>
+        <label class="quiz-option"><input type="radio" name="q5" value="b"> "Build all the Triage API endpoints"</label>
+        <label class="quiz-option"><input type="radio" name="q5" value="c"> "Write the tests for Triage once the code is done"</label>
+        <label class="quiz-option"><input type="radio" name="q5" value="d"> "Record a patient's vital signs: schema, API, UI and tests. Blocked by: patient registration"</label>
+        <div class="quiz-explanation"><strong>Why (d) is correct:</strong> A <code>/to-tickets</code> ticket is a vertical slice through every layer that can be demoed on its own, and it names the tickets that block it. Options (a), (b) and (c) are horizontal slices: each covers only one layer.</div>
       </div>
 
       <div class="quiz-question">
-        <h3>6. What is the primary purpose of the <code>/grill-me</code> skill before entering a HITL gate?</h3>
-        <label class="quiz-option"><input type="radio" name="q6" value="a"> To automatically fix compliance violations in the codebase before handing off to a human reviewer</label>
-        <label class="quiz-option"><input type="radio" name="q6" value="b"> To generate an HTML report of all architectural flaws for the reviewer</label>
-        <label class="quiz-option"><input type="radio" name="q6" value="c"> To play devil's advocate and force you to defend or refine your design decisions before review</label>
-        <label class="quiz-option"><input type="radio" name="q6" value="d"> To bypass the HITL gate if the developer provides sufficient justification</label>
-        <div class="quiz-explanation"><strong>Why (c) is correct:</strong> <code>/grill-me</code> acts as a Socratic challenger to surface hidden assumptions and align decisions before you hit a formal HITL gate. It does not automatically fix code (a), generate HTML reports (b), or bypass human review (d).</div>
+        <h3>6. When would you use <code>/implement-spec</code> instead of <code>/implement</code>?</h3>
+        <label class="quiz-option"><input type="radio" name="q6" value="a"> When you want the work built test-first with <code>/tdd</code></label>
+        <label class="quiz-option"><input type="radio" name="q6" value="b"> When you want the whole spec built, with ready tickets worked on in parallel</label>
+        <label class="quiz-option"><input type="radio" name="q6" value="c"> When you want to skip the code review at the end</label>
+        <label class="quiz-option"><input type="radio" name="q6" value="d"> When the work is a single, scoped ticket</label>
+        <div class="quiz-explanation"><strong>Why (b) is correct:</strong> <code>/implement-spec</code> treats the tickets as a task graph and builds every ready ticket in parallel on one integration branch. Both skills use <code>/tdd</code> (a) and both end with <code>/code-review</code> (c). A single scoped ticket (d) is what <code>/implement</code> is for.</div>
       </div>
 
       <div class="quiz-question">
-        <h3>7. What is the specific exit condition for the <code>/do-work</code> self-steering loop?</h3>
-        <label class="quiz-option"><input type="radio" name="q7" value="a"> All unit tests pass and the build succeeds without any compilation errors at runtime</label>
-        <label class="quiz-option"><input type="radio" name="q7" value="b"> Must-fix count is zero and all compile, test, coverage, and compliance gates are green</label>
-        <label class="quiz-option"><input type="radio" name="q7" value="c"> The mutation kill rate exceeds 80% on the full codebase and all coverage thresholds are met</label>
-        <label class="quiz-option"><input type="radio" name="q7" value="d"> A human approves the implementation at HITL Gate 2 after reviewing the consolidated report</label>
-        <div class="quiz-explanation"><strong>Why (b) is correct:</strong> The convergence condition is Must-fix = 0 <em>and</em> all compile, test, coverage, and compliance gates green — not any single gate alone. Unit tests passing (a) is just one gate. Mutation threshold (c) is one gate. HITL Gate 2 (d) is a planning-phase gate that runs before <code>/do-work</code> begins, not as its exit condition.</div>
+        <h3>7. What two axes does <code>/code-review</code> check at step 5, Verify?</h3>
+        <label class="quiz-option"><input type="radio" name="q7" value="a"> Security and performance</label>
+        <label class="quiz-option"><input type="radio" name="q7" value="b"> Compliance and test coverage</label>
+        <label class="quiz-option"><input type="radio" name="q7" value="c"> Standards and Spec</label>
+        <label class="quiz-option"><input type="radio" name="q7" value="d"> Formatting and naming</label>
+        <div class="quiz-explanation"><strong>Why (c) is correct:</strong> <code>/code-review</code> checks whether the code follows the repo's documented standards and whether it does what the spec asked for, in two parallel subagents. Compliance (b) is covered by <code>/im8-review</code>. Security, performance and formatting (a, d) aren't its two axes.</div>
       </div>
 
       <div class="quiz-question">
-        <h3>8. Why is the <code>/mutation-testing</code> gate specifically scoped to changed files rather than the entire codebase?</h3>
-        <label class="quiz-option"><input type="radio" name="q8" value="a"> To exclude mutation survivors in unchanged files from the 70% kill rate threshold calculation</label>
-        <label class="quiz-option"><input type="radio" name="q8" value="b"> To recalculate coverage metrics only for the files modified in the current feature slice</label>
-        <label class="quiz-option"><input type="radio" name="q8" value="c"> To keep the feedback loop fast enough to run on every iteration without slowing down delivery</label>
-        <label class="quiz-option"><input type="radio" name="q8" value="d"> To ensure mutation testing completes before the compile-and-test gate runs inside the do-work loop</label>
-        <div class="quiz-explanation"><strong>Why (c) is correct:</strong> Scoping to changed files keeps the gate fast per feature slice — fast enough to run on every loop iteration without slowing delivery. Option (a) describes a side-effect, not the design intent. Options (b) and (d) describe mechanisms that don't match how the mutation and coverage gates work inside the loop.</div>
+        <h3>8. A control looks like it's handled inside a framework jar, but you can't see the implementation in the app's own code. How does <code>/im8-review</code> mark it?</h3>
+        <label class="quiz-option"><input type="radio" name="q8" value="a"> WARN, with a manual review flag to confirm the framework does it</label>
+        <label class="quiz-option"><input type="radio" name="q8" value="b"> PASS, because the framework is trusted</label>
+        <label class="quiz-option"><input type="radio" name="q8" value="c"> N/A, because the control isn't in the app's code</label>
+        <label class="quiz-option"><input type="radio" name="q8" value="d"> FAIL, with Critical severity</label>
+        <div class="quiz-explanation"><strong>Why (a) is correct:</strong> Evidence must come from the app's own code and declared dependencies. "Delegated to framework" is a WARN, not a PASS (b), unless the framework module is both imported and configured in the app. N/A (c) is only for controls that don't apply to the app at all.</div>
       </div>
 
       <div class="quiz-question">
-        <h3>9. You need to check only IM8 security controls on a changeset, without running all other reviewers. Which invocation is correct?</h3>
-        <label class="quiz-option"><input type="radio" name="q9" value="a"> <code>/code-reviewer im8</code> — runs only the IM8 Application Technical Controls review on the diff</label>
-        <label class="quiz-option"><input type="radio" name="q9" value="b"> <code>/code-reviewer standards</code> — checks the changeset against the repo's CODING_STANDARDS.md</label>
-        <label class="quiz-option"><input type="radio" name="q9" value="c"> <code>/code-reviewer semgrep</code> — scans the changeset for injection flaws and hardcoded secrets</label>
-        <label class="quiz-option"><input type="radio" name="q9" value="d"> <code>/code-reviewer springboot</code> — runs all eight Spring Boot specialist reviewers on the diff</label>
-        <div class="quiz-explanation"><strong>Why (a) is correct:</strong> <code>/code-reviewer im8</code> targets the IM8 Application Technical Controls reviewer specifically. <code>standards</code> (b) checks repo-convention compliance via CODING_STANDARDS.md. <code>semgrep</code> (c) scans for injection and secrets patterns. <code>springboot</code> (d) runs all eight Spring Boot specialist reviewers — more than you asked for.</div>
+        <h3>9. A change grows a file from 900 lines to 1,300 lines. Which Forge Verification skill treats this as a blocker unless it's justified?</h3>
+        <label class="quiz-option"><input type="radio" name="q9" value="a"> <code>/im8-review</code></label>
+        <label class="quiz-option"><input type="radio" name="q9" value="b"> <code>/e2e</code></label>
+        <label class="quiz-option"><input type="radio" name="q9" value="c"> <code>/e2e stability</code></label>
+        <label class="quiz-option"><input type="radio" name="q9" value="d"> <code>/thermo-nuclear-review</code></label>
+        <div class="quiz-explanation"><strong>Why (d) is correct:</strong> <code>/thermo-nuclear-review</code> treats pushing a file past 1,000 lines as a presumptive blocker and asks whether it should be decomposed first. <code>/im8-review</code> (a) checks IM8 compliance, and <code>/e2e</code> (b, c) checks end-to-end behaviour.</div>
       </div>
 
       <div class="quiz-question">
-        <h3>10. When customising the <code>/do-work</code> skill for your stack, what is the purpose of the <code>skills/do-work/common/kb-router.md</code> file?</h3>
-        <label class="quiz-option"><input type="radio" name="q10" value="a"> To map code signals (like imports) to Bedrock knowledge base prefixes so the agent retrieves the right docs automatically</label>
-        <label class="quiz-option"><input type="radio" name="q10" value="b"> To define the network routing rules and API gateways for the application's internal microservices</label>
-        <label class="quiz-option"><input type="radio" name="q10" value="c"> To specify which developers on the team are routed specific pull requests for manual review</label>
-        <label class="quiz-option"><input type="radio" name="q10" value="d"> To configure the HTTP endpoints the <code>/issue-verification</code> skill uses to demo the application</label>
-        <div class="quiz-explanation"><strong>Why (a) is correct:</strong> The KB router maps codebase signals (like a specific SDK import) to a Bedrock knowledge base prefix, allowing <code>/do-work</code> to proactively retrieve the right documentation. It is not used for network routing (b), PR assignments (c), or endpoint configuration (d).</div>
+        <h3>10. When does <code>/e2e</code> count a user story as covered?</h3>
+        <label class="quiz-option"><input type="radio" name="q10" value="a"> When the Allure report shows a green summary</label>
+        <label class="quiz-option"><input type="radio" name="q10" value="b"> When there are raw results, a final verifier pass and a <code>handoff.md</code></label>
+        <label class="quiz-option"><input type="radio" name="q10" value="c"> When a test spec for the story exists in <code>e2e/tests/</code></label>
+        <label class="quiz-option"><input type="radio" name="q10" value="d"> When a developer has watched the tests run once</label>
+        <div class="quiz-explanation"><strong>Why (b) is correct:</strong> <code>/e2e</code> only trusts the evidence trail: raw results, a final verifier pass and the handoff. A rendered report or green summary (a), an existing spec (c), or a single watched run (d) isn't enough.</div>
       </div>
 
       <div class="quiz-question">
-        <h3>11. <code>/arch-tests-gen</code> (Step 4) uses <code>&lt;feature&gt;</code> placeholders in boundary tests. What does <code>/arch-tests-gen-feature</code> (Step 13) specifically add?</h3>
-        <label class="quiz-option"><input type="radio" name="q11" value="a"> It extends the rule plan with new architectural constraints discovered during feature implementation</label>
-        <label class="quiz-option"><input type="radio" name="q11" value="b"> It instantiates the placeholders with real package and folder names for the slice just built</label>
-        <label class="quiz-option"><input type="radio" name="q11" value="c"> It regenerates the full dependency-cruiser configuration to cover all features built so far</label>
-        <label class="quiz-option"><input type="radio" name="q11" value="d"> It recompiles all ArchUnit tests to enforce the updated ADRs from the current wayfinder session</label>
-        <div class="quiz-explanation"><strong>Why (b) is correct:</strong> <code>/arch-tests-gen-feature</code> replaces <code>&lt;feature&gt;</code> placeholders with real package and folder names for the slice just built. Option (a) describes extending the rule plan — that's <code>/arch-tests-plan</code>. Option (c) describes regenerating the full dependency-cruiser config. Option (d) describes recompiling from updated ADRs — that's <code>/arch-tests-gen</code>.</div>
+        <h3>11. Who approves the release at step 6, PR and release?</h3>
+        <label class="quiz-option"><input type="radio" name="q11" value="a"> <code>/pr</code>, once its Merge Danger section rates the change as a two-way door</label>
+        <label class="quiz-option"><input type="radio" name="q11" value="b"> <code>/code-review</code>, once both axes report no findings</label>
+        <label class="quiz-option"><input type="radio" name="q11" value="c"> A human, using the evidence and merge risk in the PR</label>
+        <label class="quiz-option"><input type="radio" name="q11" value="d"> <code>/retro</code>, after it reviews the session</label>
+        <div class="quiz-explanation"><strong>Why (c) is correct:</strong> <code>/pr</code> sets out the evidence and the merge risk, but the decision to release stays with a person. No skill approves the release (a, b), and <code>/retro</code> (d) runs after the change ships.</div>
+      </div>
+
+      <div class="quiz-question">
+        <h3>12. What does <code>/retro</code> suggest improvements to?</h3>
+        <label class="quiz-option"><input type="radio" name="q12" value="a"> The agent's environment: navigation, automated checks, coding standards and steering files</label>
+        <label class="quiz-option"><input type="radio" name="q12" value="b"> The code shipped in the PR, by refactoring it directly</label>
+        <label class="quiz-option"><input type="radio" name="q12" value="c"> The App-Standards repo, by rewriting the standards</label>
+        <label class="quiz-option"><input type="radio" name="q12" value="d"> The team's sprint process and meeting cadence</label>
+        <div class="quiz-explanation"><strong>Why (a) is correct:</strong> <code>/retro</code> looks at how the session went and suggests changes so the agent does better next time, such as navigation pointers, new automated checks or clearer coding standards. It doesn't change the shipped code (b), rewrite App-Standards (c), or review team process (d).</div>
       </div>
 
     </form>
-  </div>
-
-  <div class="callout blue" style="margin-top:32px">
-    <div class="callout-title">Unclear on something?</div>
-    <p>Run <code>/ask-workflow</code> in your Claude Code session to ask which skill or path fits your situation. It serves as an interactive guide to the workflow, routing you to the right skill or explaining the specific step you're on.</p>
   </div>
 
   <div class="lesson-nav">
@@ -1497,7 +1337,7 @@ git clone https://github.com/SGTechStack/App-Standards</code></pre>
     }
   }
 
-  initPerQuestionCheck({q1:'b',q2:'a',q3:'b',q4:'c',q5:'d',q6:'c',q7:'b',q8:'c',q9:'a',q10:'a',q11:'b'});
+  initPerQuestionCheck({q1:'b',q2:'c',q3:'d',q4:'a',q5:'d',q6:'b',q7:'c',q8:'a',q9:'d',q10:'b',q11:'c',q12:'a'});
 
   document.querySelectorAll('.emr-example').forEach(block => {
     const label = block.querySelector('.emr-example-label');
